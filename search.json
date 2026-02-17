@@ -1,0 +1,702 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "深入浅出 Docker",
+    "section": "",
+    "text": "1 Docker 介绍",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#什么是-docker",
+    "href": "index.html#什么是-docker",
+    "title": "深入浅出 Docker",
+    "section": "1.1 什么是 Docker",
+    "text": "1.1 什么是 Docker\nDocker 是一个开源的平台，用于开发、发布和运行应用程序。Docker 使您能够将应用程序与基础设施分离，从而快速交付软件。通过利用 Docker 的发布、测试和部署代码的方法，您可以显著减少从编写代码到在生产环境中运行代码之间的延迟。\nDocker 提供了在松散隔离的环境（称为容器）中打包和运行应用程序的能力。隔离性和安全性使您能够在给定主机上同时运行许多容器。容器是轻量级的，包含运行应用程序所需的一切，因此您无需依赖主机上安装的内容。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#为什么使用-docker",
+    "href": "index.html#为什么使用-docker",
+    "title": "深入浅出 Docker",
+    "section": "1.2 为什么使用 Docker",
+    "text": "1.2 为什么使用 Docker\n\n1.2.1 快速、一致的应用交付\nDocker 通过允许开发人员使用本地容器在标准化环境中工作来简化开发生命周期，这些容器为您的应用程序和服务提供支持。容器非常适合持续集成和持续交付（CI/CD）工作流程。\n考虑以下场景：\n\n开发人员在本地编写代码，并使用 Docker 容器与同事共享他们的工作\n他们使用 Docker 将应用程序推送到测试环境，并运行自动化和手动测试\n当开发人员发现错误时，他们可以在开发环境中修复它们，并将它们重新部署到测试环境进行测试和验证\n测试完成后，将修复提供给客户就像将更新的镜像推送到生产环境一样简单\n\n\n\n1.2.2 响应式部署和扩展\nDocker 基于容器的平台允许具有高度可移植的工作负载。Docker 容器可以在开发人员的本地笔记本电脑、数据中心中的物理或虚拟机、云提供商或混合环境中运行。\nDocker 的可移植性和轻量级特性也使其易于动态管理工作负载，根据业务需求在近乎实时的时间内扩展或拆除应用程序和服务。\n\n\n1.2.3 在同一硬件上运行更多工作负载\nDocker 是轻量级且快速的。它提供了一个基于虚拟机管理程序的虚拟机的可行、具有成本效益的替代方案，因此您可以使用更多的服务器容量来实现您的业务目标。Docker 非常适合高密度环境以及需要用更少资源做更多事情的小型和中型部署。\n\n\n1.2.4 解决环境一致性问题\n在传统的开发流程中，经常遇到”在我的机器上能运行”的问题。开发环境、测试环境和生产环境之间的差异导致了很多难以调试的问题。Docker 通过容器化技术，确保应用程序在各个环境中保持一致，大大减少了环境相关的问题。\n\n\n1.2.5 简化依赖管理\nDocker 容器包含了应用程序运行所需的所有依赖项（库、运行时、配置文件等），不再需要在每个环境中手动安装和配置依赖。这极大地简化了部署过程，减少了配置错误的可能性。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#docker-核心概念",
+    "href": "index.html#docker-核心概念",
+    "title": "深入浅出 Docker",
+    "section": "1.3 Docker 核心概念",
+    "text": "1.3 Docker 核心概念\n\n1.3.1 镜像（Image）\nDocker 镜像是一个只读的模板，包含创建 Docker 容器的指令。通常，镜像基于另一个镜像，并进行了一些额外的定制。例如，您可以构建一个基于 Ubuntu 镜像的镜像，其中包含 Apache Web 服务器、您的应用程序以及使应用程序运行所需的配置详细信息。\n您可以创建自己的镜像，也可以只使用其他人创建并发布在注册表中的镜像。要构建自己的镜像，您需要创建一个 Dockerfile，使用简单的语法定义创建镜像和运行它所需的步骤。Dockerfile 中的每条指令都会在镜像中创建一个层。当您更改 Dockerfile 并重建镜像时，只重建那些已更改的层。这也是镜像与其他虚拟化技术相比如此轻量、小巧和快速的原因之一。\n\n\n1.3.2 容器（Container）\n容器是镜像的可运行实例。您可以使用 Docker API 或 CLI 创建、启动、停止、移动或删除容器。您可以将容器连接到一个或多个网络，为其附加存储，甚至根据其当前状态创建新镜像。\n默认情况下，容器与其他容器及其主机相对隔离。您可以控制容器的网络、存储或其他底层子系统与其他容器或主机之间的隔离程度。\n容器由其镜像以及您在创建或启动它时提供的任何配置选项定义。删除容器时，任何未存储在持久存储中的状态更改都会消失。\n\n\n1.3.3 注册表（Registry）\nDocker 注册表存储 Docker 镜像。Docker Hub 是任何人都可以使用的公共注册表，Docker 默认在 Docker Hub 上查找镜像。您甚至可以运行自己的私有注册表。\n当您使用 docker pull 或 docker run 命令时，Docker 会从您配置的注册表中提取所需的镜像。当您使用 docker push 命令时，Docker 会将您的镜像推送到您配置的注册表。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#docker-架构",
+    "href": "index.html#docker-架构",
+    "title": "深入浅出 Docker",
+    "section": "1.4 Docker 架构",
+    "text": "1.4 Docker 架构\nDocker 使用客户端-服务器架构。Docker 客户端与 Docker 守护进程对话，后者负责构建、运行和分发您的 Docker 容器的繁重工作。Docker 客户端和守护进程可以在同一系统上运行，也可以将 Docker 客户端连接到远程 Docker 守护进程。Docker 客户端和守护进程使用 REST API，通过 UNIX 套接字或网络接口进行通信。另一个 Docker 客户端是 Docker Compose，它允许您使用一组容器来处理应用程序。\n\n1.4.1 Docker 守护进程（Docker Daemon）\nDocker 守护进程（dockerd）监听 Docker API 请求并管理 Docker 对象，如镜像、容器、网络和卷。守护进程还可以与其他守护进程通信以管理 Docker 服务。\n\n\n1.4.2 Docker 客户端（Docker Client）\nDocker 客户端（docker）是许多 Docker 用户与 Docker 交互的主要方式。当您使用 docker run 等命令时，客户端会将这些命令发送给 dockerd，由后者执行这些命令。docker 命令使用 Docker API。Docker 客户端可以与多个守护进程通信。\n\n\n1.4.3 Docker Desktop\nDocker Desktop 是一个易于安装的应用程序，适用于您的 Mac、Windows 或 Linux 环境，使您能够构建和共享容器化应用程序和微服务。Docker Desktop 包括 Docker 守护进程（dockerd）、Docker 客户端（docker）、Docker Compose、Docker Content Trust、Kubernetes 和 Credential Helper。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#docker-与虚拟机的区别",
+    "href": "index.html#docker-与虚拟机的区别",
+    "title": "深入浅出 Docker",
+    "section": "1.5 Docker 与虚拟机的区别",
+    "text": "1.5 Docker 与虚拟机的区别\n\n1.5.1 虚拟机\n虚拟机（VM）是物理硬件的软件模拟。每个虚拟机都包含完整的操作系统（Guest OS）、应用程序和必要的二进制文件及库。虚拟机占用大量资源，启动时间较长，因为它们需要启动完整的操作系统。\n\n\n1.5.2 Docker 容器\nDocker 容器与虚拟机不同，它们共享主机操作系统的内核，不需要完整的操作系统副本。容器只包含应用程序及其依赖项，这使得它们非常轻量级。容器可以在几秒钟内启动，因为它们不需要启动完整的操作系统。\n\n\n1.5.3 主要区别\n\n\n\n特性\n虚拟机\nDocker 容器\n\n\n\n\n大小\n大（GB 级别）\n小（MB 级别）\n\n\n启动时间\n分钟级\n秒级\n\n\n性能\n有性能损耗\n接近原生性能\n\n\n隔离性\n硬件级隔离\n进程级隔离\n\n\n资源利用率\n较低\n较高\n\n\n移植性\n受到限制\n高度可移植",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#docker-的优势",
+    "href": "index.html#docker-的优势",
+    "title": "深入浅出 Docker",
+    "section": "1.6 Docker 的优势",
+    "text": "1.6 Docker 的优势\n\n一致性：确保应用程序在开发、测试和生产环境中以相同方式运行\n可移植性：容器可以在任何支持 Docker 的平台上运行\n效率：容器比虚拟机更轻量，可以在同一硬件上运行更多实例\n快速部署：容器可以在几秒钟内启动和停止\n版本控制：可以使用 Dockerfile 对容器配置进行版本控制\n模块化：可以将应用程序分解为多个容器，每个容器执行特定功能\n生态系统：拥有丰富的工具和庞大的社区支持",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#docker-的应用场景",
+    "href": "index.html#docker-的应用场景",
+    "title": "深入浅出 Docker",
+    "section": "1.7 Docker 的应用场景",
+    "text": "1.7 Docker 的应用场景\n\n1.7.1 微服务架构\nDocker 非常适合微服务架构。每个微服务可以作为一个独立的容器运行，便于开发、部署和扩展。Docker 的轻量级特性使您能够在同一主机上运行多个微服务实例。\n\n\n1.7.2 持续集成和持续部署（CI/CD）\nDocker 简化了 CI/CD 流程。构建、测试和部署都可以在容器中完成，确保整个过程的一致性。Docker 镜像可以作为构建产物，直接部署到生产环境。\n\n\n1.7.3 开发环境标准化\n开发团队可以使用 Docker 创建一致的开发环境，消除”在我的机器上能运行”的问题。新团队成员可以通过运行容器快速设置他们的开发环境。\n\n\n1.7.4 应用程序打包和分发\nDocker 提供了一种打包应用程序的标准方式。应用程序及其所有依赖项都可以打包在一个容器中，便于分发和部署。\n\n\n1.7.5 混合云和多云部署\nDocker 容器的可移植性使您能够轻松地将应用程序部署到多个云提供商或混合云环境，避免供应商锁定。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#docker-基本工作流程",
+    "href": "index.html#docker-基本工作流程",
+    "title": "深入浅出 Docker",
+    "section": "1.8 Docker 基本工作流程",
+    "text": "1.8 Docker 基本工作流程\n\n编写代码：开发人员编写应用程序代码\n创建 Dockerfile：编写 Dockerfile，定义如何构建应用程序的 Docker 镜像\n构建镜像：使用 docker build 命令根据 Dockerfile 构建镜像\n测试容器：使用 docker run 命令运行容器，测试应用程序\n发布镜像：使用 docker push 命令将镜像推送到注册表（如 Docker Hub）\n部署应用：在生产环境中使用 docker run 或 docker-compose 部署容器",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#示例运行第一个容器",
+    "href": "index.html#示例运行第一个容器",
+    "title": "深入浅出 Docker",
+    "section": "1.9 示例：运行第一个容器",
+    "text": "1.9 示例：运行第一个容器\n以下命令运行一个 Ubuntu 容器，以交互方式连接到您的本地命令行会话，并运行 /bin/bash：\ndocker run -i -t ubuntu /bin/bash\n当您运行此命令时，会发生以下情况（假设您使用默认注册表配置）：\n\n如果您本地没有 ubuntu 镜像，Docker 会从您配置的注册表中提取它，就像您手动运行了 docker pull ubuntu 一样\nDocker 创建一个新容器，就像您手动运行了 docker container create 命令一样\nDocker 为容器分配一个读写文件系统，作为其最终层。这允许运行的容器在其本地文件系统中创建或修改文件和目录\nDocker 创建一个网络接口将容器连接到默认网络，因为您没有指定任何网络选项。这包括为容器分配 IP 地址。默认情况下，容器可以使用主机机器的网络连接连接到外部网络\nDocker 启动容器并执行 /bin/bash。由于容器以交互方式运行并附加到您的终端（由于 -i 和 -t 标志），您可以使用键盘提供输入，同时 Docker 将输出记录到您的终端\n当您运行 exit 终止 /bin/bash 命令时，容器停止但不会被删除。您可以重新启动它或删除它",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#总结",
+    "href": "index.html#总结",
+    "title": "深入浅出 Docker",
+    "section": "1.10 总结",
+    "text": "1.10 总结\nDocker 通过容器化技术彻底改变了应用程序的开发、部署和运行方式。它提供了一种轻量级、可移植且高效的方式来打包和分发应用程序。无论您是开发人员、运维人员还是 DevOps 工程师，掌握 Docker 都将大大提高您的工作效率和应用程序的可靠性。\n在接下来的章节中，我们将深入学习 Docker 的各个方面，包括 Dockerfile 的编写、Docker Compose 的使用、网络和卷的管理，以及如何在生产环境中有效地使用 Docker。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Docker 介绍</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html",
+    "href": "chapter2.html",
+    "title": "2  Docker 安装",
+    "section": "",
+    "text": "2.1 Docker 版本说明\n本章将详细介绍在不同操作系统平台上安装 Docker 的方法，包括 Linux、macOS 和 Windows。我们将涵盖系统要求、安装步骤、验证方法以及常见问题的解决方案。\n在开始安装之前，了解 Docker 的不同版本很重要：",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#docker-版本说明",
+    "href": "chapter2.html#docker-版本说明",
+    "title": "2  Docker 安装",
+    "section": "",
+    "text": "2.1.1 Docker Engine\nDocker Engine 是 Docker 的核心组件，提供容器运行时和构建功能。Docker Engine 主要用于 Linux 系统，包括： - Docker CE (Community Edition)：社区版，免费使用，适合开发人员和小型团队 - Docker EE (Enterprise Edition)：企业版，提供额外的企业级功能和支持\n\n\n2.1.2 Docker Desktop\nDocker Desktop 是适用于 macOS 和 Windows 的桌面应用程序，它包含： - Docker Engine - Docker CLI 客户端 - Docker Compose - Kubernetes 集成 - 图形化管理界面\nDocker Desktop 提供了更友好的用户体验，是初学者和桌面用户的首选。",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#在-linux-上安装-docker-engine",
+    "href": "chapter2.html#在-linux-上安装-docker-engine",
+    "title": "2  Docker 安装",
+    "section": "2.2 在 Linux 上安装 Docker Engine",
+    "text": "2.2 在 Linux 上安装 Docker Engine\nLinux 是 Docker 的原生平台，提供最佳的兼容性和性能。本节介绍如何在主流 Linux 发行版上安装 Docker Engine。\n\n2.2.1 Ubuntu 安装\n\n2.2.1.1 系统要求\n要安装 Docker Engine，您需要以下 Ubuntu 版本的 64 位版本之一： - Ubuntu 25.10 (Questing) - Ubuntu 25.04 (Plucky) - Ubuntu 24.04 (Noble LTS) - Ubuntu 22.04 (Jammy LTS)\n\n\n2.2.1.2 卸载旧版本\n在安装 Docker Engine 之前，需要卸载任何冲突的软件包：\nsudo apt remove docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc\n注意：/var/lib/docker/ 中的镜像、容器、卷和网络在卸载 Docker 时不会自动删除。如果您想要全新安装，可以手动删除这些数据。\n\n\n2.2.1.3 使用 apt 仓库安装（推荐）\n这是推荐的安装方法，便于以后的升级。\n步骤 1：更新软件包索引并安装依赖\nsudo apt update\nsudo apt install ca-certificates curl\n步骤 2：添加 Docker 的官方 GPG 密钥\nsudo install -m 0755 -d /etc/apt/keyrings\nsudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc\nsudo chmod a+r /etc/apt/keyrings/docker.asc\n步骤 3：设置仓库\necho \\\n  \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \\\n  $(. /etc/os-release && echo \"$VERSION_CODENAME\") stable\" | \\\n  sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null\n步骤 4：更新软件包索引\nsudo apt update\n步骤 5：安装 Docker Engine\nsudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\n这将安装最新版本的 Docker Engine。\n\n\n2.2.1.4 启动 Docker\n安装完成后，Docker 服务会自动启动。您可以验证 Docker 是否正在运行：\nsudo systemctl status docker\n如果 Docker 服务未运行，可以手动启动：\nsudo systemctl start docker\n\n\n2.2.1.5 验证安装\n运行 hello-world 镜像来验证安装是否成功：\nsudo docker run hello-world\n此命令会下载一个测试镜像并在容器中运行。如果容器成功运行，您将看到确认消息。\n\n\n\n2.2.2 CentOS/RHEL 安装\n\n2.2.2.1 系统要求\n要安装 Docker Engine，您需要以下 CentOS 版本之一： - CentOS Stream 10 - CentOS Stream 9\ncentos-extras 仓库必须启用（默认情况下是启用的）。\n\n\n2.2.2.2 卸载旧版本\nsudo dnf remove docker \\\n                  docker-client \\\n                  docker-client-latest \\\n                  docker-common \\\n                  docker-latest \\\n                  docker-latest-logrotate \\\n                  docker-logrotate \\\n                  docker-engine\n\n\n2.2.2.3 使用 dnf 仓库安装（推荐）\n步骤 1：安装 dnf-plugins-core\nsudo dnf -y install dnf-plugins-core\n步骤 2：设置 Docker 仓库\nsudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo\n步骤 3：安装 Docker Engine\nsudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\n如果提示接受 GPG 密钥，请验证指纹是否匹配 060A 61C5 1B55 8A7F 742B 77AA C52F EB6B 621E 9F35，如果是，则接受。\n\n\n2.2.2.4 启动 Docker\nsudo systemctl enable --now docker\n这会配置 Docker systemd 服务在系统启动时自动启动。\n\n\n2.2.2.5 验证安装\nsudo docker run hello-world\n\n\n\n2.2.3 Debian 安装\nDebian 的安装步骤与 Ubuntu 类似：\n\n2.2.3.1 系统要求\n支持以下 Debian 版本： - Debian Bookworm 12 - Debian Bullseye 11\n\n\n2.2.3.2 卸载旧版本\nsudo apt remove docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc\n\n\n2.2.3.3 使用 apt 仓库安装\n# 安装依赖\nsudo apt update\nsudo apt install ca-certificates curl gnupg\n\n# 添加 Docker GPG 密钥\nsudo install -m 0755 -d /etc/apt/keyrings\ncurl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg\nsudo chmod a+r /etc/apt/keyrings/docker.gpg\n\n# 设置仓库\necho \\\n  \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \\\n  $(. /etc/os-release && echo \"$VERSION_CODENAME\") stable\" | \\\n  sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null\n\n# 更新并安装\nsudo apt update\nsudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\n\n\n\n2.2.4 Fedora 安装\nFedora 使用 dnf 包管理器：\n# 安装依赖并设置仓库\nsudo dnf -y install dnf-plugins-core\nsudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo\n\n# 安装 Docker Engine\nsudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\n\n# 启动 Docker\nsudo systemctl enable --now docker\n\n# 验证安装\nsudo docker run hello-world\n\n\n2.2.5 使用便捷脚本安装\nDocker 提供了一个便捷脚本，可以在测试和开发环境中快速安装 Docker。此方法不推荐用于生产环境。\n# 下载脚本\ncurl -fsSL https://get.docker.com -o get-docker.sh\n\n# 运行脚本（可以先使用 --dry-run 预览）\nsudo sh get-docker.sh\n注意事项： - 脚本需要 root 或 sudo 权限 - 脚本会自动检测您的 Linux 发行版并配置包管理系统 - 脚本不会让您自定义大多数安装参数 - 脚本安装最新稳定版 Docker - 脚本不适合升级现有的 Docker 安装",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#在-macos-上安装-docker-desktop",
+    "href": "chapter2.html#在-macos-上安装-docker-desktop",
+    "title": "2  Docker 安装",
+    "section": "2.3 在 macOS 上安装 Docker Desktop",
+    "text": "2.3 在 macOS 上安装 Docker Desktop\n\n2.3.1 系统要求\n\nmacOS 支持当前和前两个主要版本\n至少 4 GB RAM\n对于 Apple Silicon，建议安装 Rosetta 2：\nsoftwareupdate --install-rosetta\n\n\n\n2.3.2 安装步骤\n\n2.3.2.1 交互式安装\n\n从 Docker 官网下载 Docker.dmg 安装包\n双击 Docker.dmg 打开安装程序\n将 Docker 图标拖到 Applications 文件夹\n在 Applications 文件夹中双击 Docker.app 启动 Docker\n接受 Docker 订阅服务协议\n选择使用推荐的设置或高级设置\n点击 Finish 完成安装\n\n\n\n2.3.2.2 命令行安装\n# 挂载 DMG 文件\nsudo hdiutil attach Docker.dmg\n\n# 运行安装程序\nsudo /Volumes/Docker/Docker.app/Contents/MacOS/install\n\n# 卸载 DMG 文件\nsudo hdiutil detach /Volumes/Docker\n\n\n2.3.2.3 验证安装\n安装完成后，Docker Desktop 会在菜单栏显示 Docker 图标。打开终端运行：\ndocker --version\ndocker run hello-world\n\n\n\n2.3.3 Docker Desktop 设置\n启动 Docker Desktop 后，您可以访问设置面板进行配置：\n\nGeneral：常规设置，如启动时自动运行\nResources：资源配置，如 CPU、内存、磁盘\nDocker Engine：编辑 Docker daemon 配置\nKubernetes：启用和配置 Kubernetes\nFile Sharing：配置文件共享",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#在-windows-上安装-docker-desktop",
+    "href": "chapter2.html#在-windows-上安装-docker-desktop",
+    "title": "2  Docker 安装",
+    "section": "2.4 在 Windows 上安装 Docker Desktop",
+    "text": "2.4 在 Windows 上安装 Docker Desktop\n\n2.4.1 系统要求\n\n2.4.1.1 使用 WSL 2 后端（推荐）\n\nWSL 2 版本 2.1.5 或更高\nWindows 10 64 位：Enterprise、Pro 或 Education 版本 22H2（内部版本 19045）\nWindows 11 64 位：Enterprise、Pro 或 Education 版本 23H2（内部版本 22631）或更高\n启用 WSL 2 功能\n硬件要求：\n\n64 位处理器，具有二级地址转换 (SLAT)\n4GB 系统内存\n在 BIOS/UEFI 中启用硬件虚拟化\n\n\n\n\n2.4.1.2 使用 Hyper-V 后端\n\nWindows 10 或 Windows 11 Professional 或 Enterprise 版本\n启用 Hyper-V 和容器 Windows 功能\n硬件要求与 WSL 2 相同\n\n\n\n\n2.4.2 安装步骤\n\n2.4.2.1 交互式安装\n\n从 Docker 官网下载 Docker Desktop Installer.exe\n双击运行安装程序\n在配置页面上，选择是否使用 Use WSL 2 instead of Hyper-V\n按照安装向导的说明进行操作\n安装成功后，选择 Close 完成安装\n\n\n\n2.4.2.2 命令行安装\n# PowerShell\nStart-Process 'Docker Desktop Installer.exe' -Wait install\n\n# 命令提示符\nstart /w \"\" \"Docker Desktop Installer.exe\" install\n\n\n\n2.4.3 启动 Docker Desktop\n安装后，Docker Desktop 不会自动启动：\n\n在搜索中搜索 Docker\n选择 Docker Desktop\n接受 Docker 订阅服务协议\nDocker Desktop 启动\n\n\n\n2.4.4 配置 WSL 2\n如果选择使用 WSL 2 后端，首先验证 WSL 版本：\nwsl --version\n如果未显示版本信息，您可能使用的是旧版本的 WSL。使用以下命令更新或安装 WSL：\nwsl --install\nwsl --update\n\n\n2.4.5 验证安装\n打开 PowerShell 或命令提示符，运行：\ndocker --version\ndocker run hello-world",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#安装后配置",
+    "href": "chapter2.html#安装后配置",
+    "title": "2  Docker 安装",
+    "section": "2.5 安装后配置",
+    "text": "2.5 安装后配置\n\n2.5.1 配置 Docker 为非 root 用户运行（仅 Linux）\n默认情况下，Docker 需要 sudo 权限。为了避免每次都使用 sudo，可以将用户添加到 docker 组：\n# 创建 docker 组（如果不存在）\nsudo groupadd docker\n\n# 将当前用户添加到 docker 组\nsudo usermod -aG docker $USER\n\n# 退出并重新登录以使更改生效\nnewgrp docker\n验证是否可以不使用 sudo 运行 Docker：\ndocker run hello-world\n\n\n2.5.2 配置 Docker 开机自启（仅 Linux）\nsudo systemctl enable docker\n\n\n2.5.3 配置镜像加速器\n在中国大陆，可以使用镜像加速器来加速 Docker 镜像的下载。编辑或创建 /etc/docker/daemon.json 文件：\n{\n  \"registry-mirrors\": [\n    \"https://docker.mirrors.ustc.edu.cn\",\n    \"https://hub-mirror.c.163.com\"\n  ]\n}\n然后重启 Docker 服务：\nsudo systemctl daemon-reload\nsudo systemctl restart docker\n\n\n2.5.4 配置日志驱动\n默认情况下，Docker 使用 json-file 日志驱动。可以通过编辑 /etc/docker/daemon.json 来配置：\n{\n  \"log-driver\": \"json-file\",\n  \"log-opts\": {\n    \"max-size\": \"10m\",\n    \"max-file\": \"3\"\n  }\n}",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#卸载-docker",
+    "href": "chapter2.html#卸载-docker",
+    "title": "2  Docker 安装",
+    "section": "2.6 卸载 Docker",
+    "text": "2.6 卸载 Docker\n\n2.6.1 Linux 卸载\n\n2.6.1.1 Ubuntu/Debian\n# 卸载软件包\nsudo apt purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras\n\n# 删除镜像、容器和卷\nsudo rm -rf /var/lib/docker\nsudo rm -rf /var/lib/containerd\n\n# 删除源列表和密钥\nsudo rm /etc/apt/sources.list.d/docker.list\nsudo rm /etc/apt/keyrings/docker.asc\n\n\n2.6.1.2 CentOS/RHEL/Fedora\n# 卸载软件包\nsudo dnf remove docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras\n\n# 删除镜像、容器和卷\nsudo rm -rf /var/lib/docker\nsudo rm -rf /var/lib/containerd\n\n\n\n2.6.2 macOS 卸载\n\n从 Applications 文件夹删除 Docker.app\n运行以下命令删除相关文件：\n\nrm -rf ~/Library/Group\\ Containers/group.com.docker\nrm -rf ~/Library/Containers/com.docker.docker\nrm -rf ~/.docker\n\n\n2.6.3 Windows 卸载\n\n通过 Windows 控制面板卸载 Docker Desktop\n手动删除以下目录：\n\nC:\\Program Files\\Docker\nC:\\Users\\&lt;your-user&gt;\\AppData\\Roaming\\Docker\nC:\\Users\\&lt;your-user&gt;\\AppData\\Local\\Docker",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#常见问题",
+    "href": "chapter2.html#常见问题",
+    "title": "2  Docker 安装",
+    "section": "2.7 常见问题",
+    "text": "2.7 常见问题\n\n2.7.1 问题 1：在 Linux 上运行 Docker 时出现权限错误\n解决方案：将用户添加到 docker 组，或使用 sudo 运行 Docker 命令。\n\n\n2.7.2 问题 2：Docker 服务无法启动\n解决方案： - 检查 Docker 服务状态：sudo systemctl status docker - 查看日志：sudo journalctl -u docker -n 50 - 确保内核版本满足要求\n\n\n2.7.3 问题 3：无法拉取镜像\n解决方案： - 检查网络连接 - 配置镜像加速器 - 检查 Docker daemon 配置\n\n\n2.7.4 问题 4：Docker Desktop 在 Windows 上无法启动\n解决方案： - 确保 WSL 2 或 Hyper-V 已正确安装和启用 - 检查 BIOS/UEFI 中是否启用了虚拟化 - 查看 Windows 事件查看器中的错误日志\n\n\n2.7.5 问题 5：容器无法连接到网络\n解决方案： - 检查防火墙设置 - 确保 Docker 网络配置正确 - 验证 DNS 配置",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#最佳实践",
+    "href": "chapter2.html#最佳实践",
+    "title": "2  Docker 安装",
+    "section": "2.8 最佳实践",
+    "text": "2.8 最佳实践\n\n使用官方安装方法：优先使用官方提供的仓库安装方法，便于后续升级\n定期更新：定期更新 Docker 到最新版本，以获得安全补丁和新功能\n备份数据：在升级或卸载之前，备份重要的容器和镜像\n使用版本控制：在生产环境中，使用特定版本的 Docker，而不是总是使用最新版本\n监控资源使用：监控 Docker 的资源使用情况，确保系统稳定运行\n配置日志轮转：配置日志轮转以防止日志文件过大\n使用镜像加速器：在中国等地区，配置镜像加速器以提高镜像下载速度",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#验证-docker-安装",
+    "href": "chapter2.html#验证-docker-安装",
+    "title": "2  Docker 安装",
+    "section": "2.9 验证 Docker 安装",
+    "text": "2.9 验证 Docker 安装\n完成安装后，运行以下命令验证 Docker 是否正确安装：\n# 查看 Docker 版本\ndocker --version\n\n# 查看 Docker 系统信息\ndocker info\n\n# 运行测试容器\ndocker run hello-world\n\n# 运行交互式容器\ndocker run -it ubuntu bash\n如果所有命令都能正常运行，说明 Docker 已成功安装。",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#docker-基本命令",
+    "href": "chapter2.html#docker-基本命令",
+    "title": "2  Docker 安装",
+    "section": "2.10 Docker 基本命令",
+    "text": "2.10 Docker 基本命令\n掌握 Docker 基本命令是使用 Docker 的基础。本节将介绍最常用的 Docker 命令，帮助您快速上手。\n\n2.10.1 帮助命令\n在使用 Docker 时，随时可以使用 --help 选项查看命令的帮助信息：\n# 查看 docker 命令的帮助\ndocker --help\n\n# 查看特定命令的帮助\ndocker run --help\ndocker ps --help\n\n\n2.10.2 系统信息命令\n# 查看 Docker 版本信息\ndocker version\n\n# 查看 Docker 系统详细信息\ndocker info\n\n# 查看 Docker 磁盘使用情况\ndocker system df\n\n\n2.10.3 镜像相关命令\n# 搜索镜像\ndocker search &lt;镜像名&gt;\ndocker search nginx\n\n# 拉取镜像\ndocker pull &lt;镜像名&gt;:&lt;标签&gt;\ndocker pull nginx:latest\ndocker pull ubuntu:20.04\n\n# 列出本地镜像\ndocker images\ndocker image ls\n\n# 删除镜像\ndocker rmi &lt;镜像ID或名称&gt;\ndocker rmi nginx:latest\n\n# 删除所有未使用的镜像\ndocker image prune\n\n# 构建镜像\ndocker build -t &lt;镜像名&gt;:&lt;标签&gt; &lt;路径&gt;\ndocker build -t myapp:v1.0 .\n\n\n2.10.4 容器相关命令\n# 运行容器\ndocker run [选项] &lt;镜像名&gt; [命令]\ndocker run -d nginx\ndocker run -it ubuntu bash\n\n# 列出运行中的容器\ndocker ps\ndocker container ls\n\n# 列出所有容器（包括停止的）\ndocker ps -a\n\n# 启动容器\ndocker start &lt;容器ID或名称&gt;\ndocker start my-container\n\n# 停止容器\ndocker stop &lt;容器ID或名称&gt;\ndocker stop my-container\n\n# 重启容器\ndocker restart &lt;容器ID或名称&gt;\ndocker restart my-container\n\n# 删除容器\ndocker rm &lt;容器ID或名称&gt;\ndocker rm my-container\n\n# 删除所有停止的容器\ndocker container prune\n\n# 查看容器日志\ndocker logs &lt;容器ID或名称&gt;\ndocker logs -f my-container  # 实时查看日志\n\n# 在运行中的容器中执行命令\ndocker exec -it &lt;容器ID或名称&gt; &lt;命令&gt;\ndocker exec -it my-container bash\n\n# 查看容器详细信息\ndocker inspect &lt;容器ID或名称&gt;\ndocker inspect my-container\n\n# 查看容器资源使用情况\ndocker stats\ndocker stats my-container\n\n\n2.10.5 网络相关命令\n# 列出网络\ndocker network ls\n\n# 创建网络\ndocker network create &lt;网络名&gt;\ndocker network create my-network\n\n# 连接容器到网络\ndocker network connect &lt;网络名&gt; &lt;容器名&gt;\ndocker network connect my-network my-container\n\n# 断开容器与网络的连接\ndocker network disconnect &lt;网络名&gt; &lt;容器名&gt;\ndocker network disconnect my-network my-container\n\n# 删除网络\ndocker network rm &lt;网络名&gt;\ndocker network rm my-network\n\n# 删除所有未使用的网络\ndocker network prune\n\n\n2.10.6 卷相关命令\n# 列出卷\ndocker volume ls\n\n# 创建卷\ndocker volume create &lt;卷名&gt;\ndocker volume create my-volume\n\n# 查看卷详细信息\ndocker volume inspect &lt;卷名&gt;\ndocker volume inspect my-volume\n\n# 删除卷\ndocker volume rm &lt;卷名&gt;\ndocker volume rm my-volume\n\n# 删除所有未使用的卷\ndocker volume prune\n\n\n2.10.7 清理命令\n# 清理所有未使用的资源（镜像、容器、网络、卷）\ndocker system prune\n\n# 清理所有未使用的资源，包括未使用的镜像\ndocker system prune -a\n\n# 清理所有未使用的资源，包括构建缓存\ndocker system prune -a --volumes",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#docker-镜像管理",
+    "href": "chapter2.html#docker-镜像管理",
+    "title": "2  Docker 安装",
+    "section": "2.11 Docker 镜像管理",
+    "text": "2.11 Docker 镜像管理\n镜像是 Docker 的核心概念之一，是容器的只读模板。本节将详细介绍如何管理 Docker 镜像。\n\n2.11.1 什么是 Docker 镜像\nDocker 镜像是一个轻量级、独立、可执行的软件包，包含运行应用程序所需的所有内容： - 代码 - 运行时 - 系统工具 - 系统库 - 设置\n镜像采用分层存储技术，每一层都是只读的。当容器启动时，Docker 会在镜像的最上层添加一个可写层。\n\n\n2.11.2 搜索镜像\n使用 docker search 命令在 Docker Hub 上搜索镜像：\n# 搜索 nginx 镜像\ndocker search nginx\n\n# 搜索包含 \"python\" 的镜像\ndocker search python\n\n# 搜索官方镜像（过滤非官方镜像）\ndocker search --filter is-official=true nginx\n\n# 搜索受信任的镜像\ndocker search --filter is-automated=true nginx\n\n\n2.11.3 拉取镜像\n使用 docker pull 命令从 Docker Hub 或其他注册表拉取镜像：\n# 拉取最新版本的 nginx 镜像\ndocker pull nginx\n\n# 拉取特定版本的镜像\ndocker pull nginx:1.21\ndocker pull ubuntu:20.04\n\n# 拉取所有标签的镜像\ndocker pull -a nginx\n\n\n2.11.4 查看本地镜像\n# 列出所有本地镜像\ndocker images\n\n# 列出所有镜像，包括中间层\ndocker images -a\n\n# 只显示镜像 ID\ndocker images -q\n\n# 格式化输出\ndocker images --format \"table {{.Repository}}\\t{{.Tag}}\\t{{.Size}}\"\n\n\n2.11.5 镜像标签\n镜像是通过 名称:标签 来标识的：\n# 为镜像添加新标签\ndocker tag &lt;源镜像&gt; &lt;新标签&gt;\ndocker tag nginx:latest my-nginx:v1.0\n\n# 删除标签（当镜像有多个标签时）\ndocker rmi my-nginx:v1.0\n\n\n2.11.6 删除镜像\n# 删除单个镜像\ndocker rmi &lt;镜像ID或名称:标签&gt;\ndocker rmi nginx:latest\n\n# 强制删除镜像（即使有容器在使用）\ndocker rmi -f &lt;镜像ID&gt;\n\n# 删除多个镜像\ndocker rmi nginx:latest ubuntu:20.04\n\n# 删除所有未使用的镜像\ndocker image prune\n\n# 删除所有悬空镜像（没有标签的镜像）\ndocker image prune -f\n\n# 删除所有未使用的镜像（包括未被任何容器使用的镜像）\ndocker image prune -a\n\n\n2.11.7 导出和导入镜像\n# 导出镜像为 tar 文件\ndocker save -o &lt;文件名&gt;.tar &lt;镜像名:标签&gt;\ndocker save -o nginx.tar nginx:latest\n\n# 导出多个镜像\ndocker save -o images.tar nginx:latest ubuntu:20.04\n\n# 从 tar 文件导入镜像\ndocker load -i &lt;文件名&gt;.tar\ndocker load -i nginx.tar\n\n# 从标准输入导入\ndocker load &lt; nginx.tar\n\n\n2.11.8 构建镜像\n使用 docker build 命令从 Dockerfile 构建镜像：\n# 构建镜像并指定名称和标签\ndocker build -t &lt;镜像名&gt;:&lt;标签&gt; &lt;路径&gt;\ndocker build -t myapp:v1.0 .\n\n# 使用 Dockerfile 文件构建\ndocker build -f Dockerfile -t myapp:v1.0 .\n\n# 构建时不使用缓存\ndocker build --no-cache -t myapp:v1.0 .\n\n# 构建时传递构建参数\ndocker build --build-arg APP_VERSION=1.0 -t myapp:v1.0 .\n\n# 构建时设置目标阶段（多阶段构建）\ndocker build --target builder -t myapp:v1.0 .\n\n\n2.11.9 查看镜像历史\n# 查看镜像的构建历史\ndocker history &lt;镜像名:标签&gt;\ndocker history nginx:latest\n\n# 只显示镜像 ID\ndocker history -q nginx:latest\n\n# 不显示镜像大小\ndocker history --no-trunc nginx:latest\n\n\n2.11.10 查看镜像详细信息\n# 查看镜像的详细信息\ndocker inspect &lt;镜像名:标签&gt;\ndocker inspect nginx:latest\n\n# 查看特定字段\ndocker inspect --format='{{.Config.ExposedPorts}}' nginx:latest\n\n\n2.11.11 镜像分层\nDocker 镜像由多个只读层组成，每一层代表 Dockerfile 中的一条指令：\n# 查看镜像的层信息\ndocker history nginx:latest\n理解镜像分层有助于优化 Dockerfile，减少镜像大小并提高构建效率。\n\n\n2.11.12 镜像最佳实践\n\n使用官方镜像：优先使用官方提供的镜像作为基础镜像\n选择合适的基础镜像：使用 alpine 等精简版本的基础镜像\n最小化层数：合并相关的命令以减少层数\n利用缓存：将不常变化的指令放在前面\n清理临时文件：在安装软件后清理缓存和临时文件\n使用 .dockerignore：排除不需要的文件\n标签管理：使用有意义的标签管理镜像版本",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#docker-容器操作",
+    "href": "chapter2.html#docker-容器操作",
+    "title": "2  Docker 安装",
+    "section": "2.12 Docker 容器操作",
+    "text": "2.12 Docker 容器操作\n容器是镜像的运行实例，是 Docker 的核心概念之一。本节将详细介绍如何管理 Docker 容器。\n\n2.12.1 运行容器\n使用 docker run 命令创建并运行新容器：\n# 基本用法\ndocker run [选项] &lt;镜像名&gt; [命令]\n\n# 常用选项：\n# -d, --detach: 后台运行容器\n# -i, --interactive: 保持 STDIN 打开\n# -t, --tty: 分配一个伪终端\n# --name: 指定容器名称\n# -p, --publish: 发布端口到主机\n# -v, --volume: 挂载卷\n# -e, --env: 设置环境变量\n# --rm: 容器退出时自动删除\n# --restart: 重启策略\n\n2.12.1.1 运行示例\n# 后台运行容器\ndocker run -d nginx\n\n# 交互式运行容器\ndocker run -it ubuntu bash\n\n# 指定容器名称\ndocker run -d --name my-nginx nginx\n\n# 发布端口\ndocker run -d -p 8080:80 nginx\n\n# 挂载卷\ndocker run -d -v /host/path:/container/path nginx\n\n# 设置环境变量\ndocker run -d -e MYSQL_ROOT_PASSWORD=password mysql\n\n# 容器退出时自动删除\ndocker run --rm hello-world\n\n# 设置重启策略\ndocker run -d --restart=always nginx\n\n\n\n2.12.2 查看容器\n# 列出运行中的容器\ndocker ps\n\n# 列出所有容器（包括停止的）\ndocker ps -a\n\n# 只显示容器 ID\ndocker ps -q\n\n# 显示容器大小\ndocker ps -s\n\n# 格式化输出\ndocker ps --format \"table {{.ID}}\\t{{.Names}}\\t{{.Status}}\\t{{.Ports}}\"\n\n# 查看最新创建的容器\ndocker ps -l\n\n# 显示最后 n 个创建的容器\ndocker ps -n 5\n\n\n2.12.3 启动和停止容器\n# 启动已停止的容器\ndocker start &lt;容器ID或名称&gt;\ndocker start my-nginx\n\n# 停止运行中的容器\ndocker stop &lt;容器ID或名称&gt;\ndocker stop my-nginx\n\n# 强制停止容器\ndocker kill &lt;容器ID或名称&gt;\ndocker kill my-nginx\n\n# 重启容器\ndocker restart &lt;容器ID或名称&gt;\ndocker restart my-nginx\n\n# 暂停容器\ndocker pause &lt;容器ID或名称&gt;\ndocker pause my-nginx\n\n# 恢复暂停的容器\ndocker unpause &lt;容器ID或名称&gt;\ndocker unpause my-nginx\n\n\n2.12.4 删除容器\n# 删除容器（必须先停止）\ndocker rm &lt;容器ID或名称&gt;\ndocker rm my-nginx\n\n# 强制删除运行中的容器\ndocker rm -f my-nginx\n\n# 删除多个容器\ndocker rm container1 container2 container3\n\n# 删除所有停止的容器\ndocker container prune\n\n# 删除所有容器（包括运行中的）\ndocker rm -f $(docker ps -aq)\n\n\n2.12.5 查看容器日志\n# 查看容器日志\ndocker logs &lt;容器ID或名称&gt;\ndocker logs my-nginx\n\n# 实时查看日志\ndocker logs -f my-nginx\n\n# 查看最后 n 行日志\ndocker logs --tail 100 my-nginx\n\n# 查看最近 n 分钟的日志\ndocker logs --since 10m my-nginx\n\n# 显示时间戳\ndocker logs -t my-nginx\n\n\n2.12.6 在容器中执行命令\n# 在运行中的容器中执行命令\ndocker exec [选项] &lt;容器ID或名称&gt; &lt;命令&gt; [参数]\n\n# 交互式进入容器\ndocker exec -it my-nginx bash\n\n# 在容器中运行单个命令\ndocker exec my-nginx ls -la\n\n# 以特定用户运行命令\ndocker exec -u root my-nginx whoami\n\n# 设置工作目录\ndocker exec -w /var/log my-nginx pwd\n\n# 设置环境变量\ndocker exec -e DEBUG=true my-nginx env\n\n\n2.12.7 查看容器详细信息\n# 查看容器详细信息\ndocker inspect &lt;容器ID或名称&gt;\ndocker inspect my-nginx\n\n# 查看特定字段\ndocker inspect --format='{{.State.Status}}' my-nginx\ndocker inspect --format='{{.NetworkSettings.IPAddress}}' my-nginx\n\n# 查看容器的 IP 地址\ndocker inspect my-nginx | grep IPAddress\n\n\n2.12.8 查看容器资源使用情况\n# 查看所有容器的资源使用情况\ndocker stats\n\n# 查看特定容器的资源使用情况\ndocker stats my-nginx\n\n# 只显示一次结果\ndocker stats --no-stream\n\n# 自定义格式\ndocker stats --format \"table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\"\n\n\n2.12.9 容器文件操作\n# 从容器复制文件到主机\ndocker cp &lt;容器ID或名称&gt;:&lt;容器路径&gt; &lt;主机路径&gt;\ndocker cp my-nginx:/etc/nginx/nginx.conf ./nginx.conf\n\n# 从主机复制文件到容器\ndocker cp &lt;主机路径&gt; &lt;容器ID或名称&gt;:&lt;容器路径&gt;\ndocker cp ./nginx.conf my-nginx:/etc/nginx/nginx.conf\n\n# 查看容器中文件的变化\ndocker diff &lt;容器ID或名称&gt;\ndocker diff my-nginx\n\n\n2.12.10 查看容器进程\n# 查看容器中运行的进程\ndocker top &lt;容器ID或名称&gt;\ndocker top my-nginx\n\n\n2.12.11 端口映射\n# 映射单个端口\ndocker run -d -p 8080:80 nginx\n\n# 映射多个端口\ndocker run -d -p 8080:80 -p 8443:443 nginx\n\n# 绑定到特定接口\ndocker run -d -p 127.0.0.1:8080:80 nginx\n\n# 自动分配主机端口\ndocker run -d -p 80 nginx\n\n\n2.12.12 查看端口映射\n# 查看容器的端口映射\ndocker port &lt;容器ID或名称&gt;\ndocker port my-nginx\n\n# 查看特定端口的映射\ndocker port my-nginx 80\n\n\n2.12.13 数据卷管理\n# 创建命名卷\ndocker volume create my-data\n\n# 使用命名卷运行容器\ndocker run -d -v my-data:/data nginx\n\n# 使用主机目录\ndocker run -d -v /host/path:/container/path nginx\n\n# 只读挂载\ndocker run -d -v /host/path:/container/path:ro nginx\n\n# 查看容器的挂载点\ndocker inspect my-nginx | grep Mounts -A 20\n\n\n2.12.14 网络连接\n# 创建自定义网络\ndocker network create my-network\n\n# 连接容器到网络\ndocker network connect my-network my-nginx\n\n# 在创建容器时连接到网络\ndocker run -d --network my-network nginx\n\n# 断开容器与网络的连接\ndocker network disconnect my-network my-nginx\n\n# 查看容器连接的网络\ndocker inspect my-nginx | grep Networks -A 10\n\n\n2.12.15 容器重启策略\n# 不自动重启（默认）\ndocker run -d --restart=no nginx\n\n# 容器退出时总是重启\ndocker run -d --restart=always nginx\n\n# 容器退出时重启，除非手动停止\ndocker run -d --restart=unless-stopped nginx\n\n# 容器失败时重启\ndocker run -d --restart=on-failure nginx\n\n# 容器失败时重启，最多重启 n 次\ndocker run -d --restart=on-failure:5 nginx\n\n\n2.12.16 容器资源限制\n# 限制 CPU 使用\ndocker run -d --cpus=\"1.5\" nginx\ndocker run -d --cpuset-cpus=\"0,1\" nginx\n\n# 限制内存使用\ndocker run -d --memory=\"512m\" nginx\ndocker run -d --memory=\"1g\" --memory-swap=\"2g\" nginx\n\n# 限制磁盘 I/O\ndocker run -d --device-read-bps /dev/sda:1mb nginx\ndocker run -d --device-write-bps /dev/sda:1mb nginx\n\n\n2.12.17 容器更新配置\n# 更新容器的重启策略\ndocker update --restart=always my-nginx\n\n# 更新容器的资源限制\ndocker update --cpus=\"2.0\" --memory=\"1g\" my-nginx\n\n# 更新多个容器\ndocker update --restart=always container1 container2\n\n\n2.12.18 容器导出和导入\n# 导出容器为 tar 文件\ndocker export &lt;容器ID或名称&gt; &gt; &lt;文件名&gt;.tar\ndocker export my-nginx &gt; nginx-container.tar\n\n# 从 tar 文件导入为镜像\ndocker import &lt;文件名&gt;.tar &lt;新镜像名&gt;:&lt;标签&gt;\ndocker import nginx-container.tar my-nginx-exported:v1.0\n\n\n2.12.19 容器提交为镜像\n# 将容器提交为镜像\ndocker commit [选项] &lt;容器ID或名称&gt; &lt;新镜像名&gt;:&lt;标签&gt;\ndocker commit my-nginx my-nginx-custom:v1.0\n\n# 提交时添加提交信息\ndocker commit -m \"Custom nginx config\" my-nginx my-nginx-custom:v1.0\n\n# 提交时修改作者信息\ndocker commit -a \"John Doe\" my-nginx my-nginx-custom:v1.0\n\n# 提交时暂停容器\ndocker commit -p my-nginx my-nginx-custom:v1.0\n\n\n2.12.20 容器生命周期\n容器有以下几个状态：\n\nCreated：容器已创建但未启动\nRunning：容器正在运行\nPaused：容器已暂停\nRestarting：容器正在重启\nRemoving：容器正在被删除\nDead：容器已停止，无法重启\nExited：容器已退出\n\n# 查看容器状态\ndocker ps -a\n\n\n2.12.21 容器最佳实践\n\n使用有意义的名称：为容器指定易于识别的名称\n设置重启策略：根据应用需求设置合适的重启策略\n限制资源使用：为容器设置适当的 CPU 和内存限制\n使用健康检查：配置健康检查以确保容器正常运行\n最小化容器大小：使用精简的基础镜像\n不要在容器中存储重要数据：使用卷或外部存储\n及时清理未使用的容器：定期清理停止的容器\n使用日志管理：配置日志轮转避免日志文件过大",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter2.html#下一步",
+    "href": "chapter2.html#下一步",
+    "title": "2  Docker 安装",
+    "section": "2.13 下一步",
+    "text": "2.13 下一步\n在掌握了 Docker 安装、基本命令、镜像管理和容器操作后，您可以：\n\n学习如何编写 Dockerfile\n探索 Docker Compose 的使用\n了解 Docker 网络和存储\n学习 Docker 安全最佳实践\n实践容器化实际应用程序\n\n在接下来的章节中，我们将深入学习 Docker 的高级功能和实际应用场景。",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Docker 安装</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html",
+    "href": "chapter3.html",
+    "title": "3  Docker 使用",
+    "section": "",
+    "text": "3.1 Dockerfile 编写\n本章将深入介绍 Docker 的实际使用方法，包括 Dockerfile 编写、数据持久化、网络配置、Docker Compose 使用以及 Docker 最佳实践。\nDockerfile 是一个文本文件，包含了构建 Docker 镜像所需的所有命令。通过 Dockerfile，您可以自动化地创建一致且可重复的镜像。",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Docker 使用</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#dockerfile-编写",
+    "href": "chapter3.html#dockerfile-编写",
+    "title": "3  Docker 使用",
+    "section": "",
+    "text": "3.1.1 Dockerfile 基本结构\nDockerfile 由一系列指令组成，每个指令都会在镜像中创建一个新的层。基本的 Dockerfile 结构如下：\n# 语法指令（可选）\n# syntax=docker/dockerfile:1\n\n# 基础镜像\nFROM &lt;image&gt;:&lt;tag&gt;\n\n# 维护者信息（可选，已废弃，推荐使用 LABEL）\nMAINTAINER &lt;name&gt;\n\n# 设置环境变量\nENV &lt;key&gt;=&lt;value&gt;\n\n# 设置工作目录\nWORKDIR &lt;path&gt;\n\n# 复制文件\nCOPY &lt;src&gt; &lt;dest&gt;\n\n# 安装依赖和运行命令\nRUN &lt;command&gt;\n\n# 暴露端口\nEXPOSE &lt;port&gt;\n\n# 设置卷\nVOLUME &lt;path&gt;\n\n# 设置用户\nUSER &lt;user&gt;\n\n# 健康检查\nHEALTHCHECK &lt;command&gt;\n\n# 设置启动命令\nCMD [\"executable\", \"param1\", \"param2\"]\n\n# 设置入口点\nENTRYPOINT [\"executable\", \"param1\", \"param2\"]\n\n\n3.1.2 常用指令详解\n\n3.1.2.1 FROM\nFROM 指令指定基础镜像，是 Dockerfile 的第一个必需指令：\n# 使用特定标签\nFROM ubuntu:22.04\n\n# 使用最新版本\nFROM nginx:latest\n\n# 使用摘要（确保版本一致性）\nFROM ubuntu@sha256:a8560b36e8b8210634f77d9f7f9efd7ffa463e380b75e2e74aff4511df3ef88c\n\n# 为构建阶段命名（多阶段构建）\nFROM golang:1.21 AS builder\n\n\n3.1.2.2 RUN\nRUN 指令在镜像构建时执行命令，用于安装软件包、创建文件等：\n# Shell 形式\nRUN apt-get update && apt-get install -y nginx\n\n# Exec 形式\nRUN [\"/bin/bash\", \"-c\", \"apt-get update && apt-get install -y nginx\"]\n\n# 多行命令\nRUN apt-get update && \\\n    apt-get install -y \\\n        curl \\\n        wget \\\n        vim && \\\n    rm -rf /var/lib/apt/lists/*\n\n# 使用 Here Document\nRUN &lt;&lt;EOF\napt-get update\napt-get install -y nginx\nEOF\n\n\n3.1.2.3 COPY 和 ADD\nCOPY 和 ADD 都用于将文件复制到镜像中：\n# COPY：复制本地文件或目录\nCOPY app.py /app/\nCOPY config/ /app/config/\nCOPY --from=builder /app/build /app/\n\n# ADD：支持远程 URL 和自动解压\nADD https://example.com/file.tar.gz /app/\nADD archive.tar.gz /app/  # 自动解压\n\n# 推荐使用 COPY，除非需要 ADD 的特殊功能\n\n\n3.1.2.4 CMD 和 ENTRYPOINT\nCMD 和 ENTRYPOINT 都用于指定容器启动时运行的命令：\n# CMD：提供默认命令\nCMD [\"nginx\", \"-g\", \"daemon off;\"]  # Exec 形式（推荐）\nCMD nginx -g \"daemon off;\"           # Shell 形式\n\n# ENTRYPOINT：设置容器的主命令\nENTRYPOINT [\"nginx\"]\nCMD [\"-g\", \"daemon off;\"]  # CMD 作为 ENTRYPOINT 的参数\n\n# 组合使用\nENTRYPOINT [\"/docker-entrypoint.sh\"]\nCMD [\"postgres\"]\nCMD 和 ENTRYPOINT 的区别： - CMD 可以被 docker run 的参数覆盖 - ENTRYPOINT 不会被覆盖，除非使用 --entrypoint 标志 - 两者可以组合使用，ENTRYPOINT 作为主命令，CMD 作为默认参数\n\n\n3.1.2.5 ENV\nENV 指令设置环境变量：\n# 设置单个变量\nENV APP_ENV=production\n\n# 设置多个变量\nENV APP_ENV=production \\\n    APP_PORT=8080 \\\n    APP_HOST=0.0.0.0\n\n# 使用环境变量\nENV PATH=/usr/local/nginx/bin:$PATH\nENV NGINX_VERSION=1.21.0\n\n\n3.1.2.6 EXPOSE\nEXPOSE 指令声明容器运行时监听的端口：\n# 声明单个端口\nEXPOSE 80\n\n# 声明多个端口\nEXPOSE 80 443\n\n# 声明端口和协议\nEXPOSE 80/tcp\nEXPOSE 53/udp\n注意：EXPOSE 只是声明，不会实际发布端口。发布端口需要使用 docker run -p 或 Docker Compose 的 ports 配置。\n\n\n3.1.2.7 WORKDIR\nWORKDIR 指令设置工作目录：\n# 设置工作目录\nWORKDIR /app\n\n# 使用环境变量\nWORKDIR ${APP_HOME}\n\n# 如果目录不存在，会自动创建\nWORKDIR /app/data\n\n\n3.1.2.8 USER\nUSER 指令设置运行容器时使用的用户：\n# 创建用户和组\nRUN groupadd -r appuser && useradd --no-log-init -r -g appuser appuser\n\n# 切换到非 root 用户\nUSER appuser\n\n# 使用 UID 和 GID\nUSER 1000:1000\n\n\n3.1.2.9 VOLUME\nVOLUME 指令创建挂载点，用于数据持久化：\n# 创建数据卷\nVOLUME [\"/var/lib/mysql\"]\nVOLUME [\"/data\", \"/config\"]\n\n\n3.1.2.10 HEALTHCHECK\nHEALTHCHECK 指令定义健康检查命令：\n# 定义健康检查\nHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \\\n  CMD curl -f http://localhost/ || exit 1\n\n# 禁用健康检查\nHEALTHCHECK NONE\n\n\n\n3.1.3 .dockerignore 文件\n.dockerignore 文件用于排除不需要复制到镜像中的文件和目录：\n# 排除文件和目录\n*.md\n.git\n.gitignore\nnode_modules\nnpm-debug.log\n__pycache__\n*.pyc\n\n# 排除所有测试文件\ntest/\ntests/\n*_test.go\n\n# 排除配置文件（但保留模板）\n.env\n*.local\nconfig/*.local\n\n# 排除文档\ndocs/\n*.md\nREADME*\n\n\n3.1.4 Dockerfile 最佳实践\n\n使用精简的基础镜像：\nFROM alpine:3.21\nFROM node:21-alpine\nFROM python:3.12-slim\n利用构建缓存：\n# 将不常变化的指令放在前面\nCOPY package.json package-lock.json ./\nRUN npm install\nCOPY . .\n最小化层数：\n# 合并相关命令\nRUN apt-get update && \\\n    apt-get install -y curl wget && \\\n    rm -rf /var/lib/apt/lists/*\n清理不必要的文件：\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends nginx && \\\n    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*\n使用多阶段构建：\n# 构建阶段\nFROM golang:1.21 AS builder\nWORKDIR /app\nCOPY . .\nRUN CGO_ENABLED=0 GOOS=linux go build -o server\n\n# 运行阶段\nFROM alpine:latest\nWORKDIR /root/\nCOPY --from=builder /app/server .\nCMD [\"./server\"]\n使用非 root 用户：\nRUN groupadd -r appuser && useradd --no-log-init -r -g appuser appuser\nUSER appuser\n固定版本号：\nFROM nginx:1.25-alpine\nRUN apt-get install -y nginx=1.25.3-1\n使用 LABEL 添加元数据：\nLABEL maintainer=\"your-email@example.com\"\nLABEL version=\"1.0\"\nLABEL description=\"My application description\"\n\n\n\n3.1.5 多阶段构建示例\n# 第一阶段：构建\nFROM golang:1.21 AS builder\n\nWORKDIR /app\n\n# 复制依赖文件\nCOPY go.mod go.sum ./\n\n# 下载依赖\nRUN go mod download\n\n# 复制源代码\nCOPY . .\n\n# 构建应用\nRUN CGO_ENABLED=0 GOOS=linux go build -o main .\n\n# 第二阶段：运行\nFROM alpine:latest\n\n# 安装 CA 证书\nRUN apk --no-cache add ca-certificates\n\nWORKDIR /root/\n\n# 从构建阶段复制二进制文件\nCOPY --from=builder /app/main .\n\n# 复制静态资源\nCOPY --from=builder /app/static ./static\n\n# 暴露端口\nEXPOSE 8080\n\n# 运行应用\nCMD [\"./main\"]",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Docker 使用</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#数据持久化",
+    "href": "chapter3.html#数据持久化",
+    "title": "3  Docker 使用",
+    "section": "3.2 数据持久化",
+    "text": "3.2 数据持久化\n容器默认是临时的，容器删除后其中的数据也会丢失。为了持久化数据，Docker 提供了多种存储机制。\n\n3.2.1 存储类型对比\n\n\n\n\n\n\n\n\n类型\n特点\n适用场景\n\n\n\n\nVolume\n由 Docker 管理，独立于容器生命周期\n数据库存储、长期数据\n\n\nBind Mount\n将主机目录挂载到容器\n开发环境、配置文件\n\n\ntmpfs Mount\n存储在内存中，不持久化\n临时文件、敏感数据\n\n\nNamed Pipe\n进程间通信\n与主机进程通信\n\n\n\n\n\n3.2.2 Volume（数据卷）\nVolume 是由 Docker 管理的存储机制，独立于容器的生命周期。\n\n3.2.2.1 创建和管理 Volume\n# 创建 volume\ndocker volume create my-data\n\n# 列出所有 volume\ndocker volume ls\n\n# 查看 volume 详细信息\ndocker volume inspect my-data\n\n# 删除 volume\ndocker volume rm my-data\n\n# 删除未使用的 volume\ndocker volume prune\n\n\n3.2.2.2 使用 Volume\n# 创建容器时使用 volume\ndocker run -d -v my-data:/data nginx\n\n# 使用匿名 volume\ndocker run -d -v /data nginx\n\n# 设置只读 volume\ndocker run -d -v my-data:/data:ro nginx\n\n\n3.2.2.3 在 Dockerfile 中定义 Volume\nVOLUME [\"/var/lib/mysql\"]\nVOLUME [\"/data\", \"/logs\"]\n\n\n3.2.2.4 Volume 特点\n\n由 Docker 管理，存储在 Docker 专属目录\n与主机系统隔离，安全性更高\n支持跨平台\n易于备份和迁移\n适合长期存储和性能要求高的场景\n\n\n\n\n3.2.3 Bind Mount（绑定挂载）\nBind Mount 将主机文件或目录直接挂载到容器中。\n\n3.2.3.1 使用 Bind Mount\n# 挂载目录\ndocker run -d -v /host/path:/container/path nginx\n\n# 挂载单个文件\ndocker run -d -v /host/config.conf:/etc/nginx/nginx.conf nginx\n\n# 只读挂载\ndocker run -d -v /host/path:/container/path:ro nginx\n\n# 使用相对路径（相对于当前目录）\ndocker run -d -v ./data:/data nginx\n\n\n3.2.3.2 Bind Mount 特点\n\n直接访问主机文件系统\n主机和容器可以同时修改文件\n性能接近原生文件系统\n适合开发环境和配置文件\n安全性较低（容器可以访问主机敏感数据）\n\n\n\n\n3.2.4 tmpfs Mount\ntmpfs Mount 将数据存储在内存中，容器停止后数据丢失。\n\n3.2.4.1 使用 tmpfs Mount\n# 使用 tmpfs\ndocker run -d --tmpfs /tmp:rw,size=100m nginx\n\n# 限制大小\ndocker run -d --tmpfs /cache:rw,size=512m,mode=1777 nginx\n\n# 多个 tmpfs 挂载\ndocker run -d \\\n  --tmpfs /tmp:rw,size=100m \\\n  --tmpfs /cache:rw,size=200m \\\n  nginx\n\n\n3.2.4.2 tmpfs Mount 特点\n\n存储在内存中，速度极快\n容器停止后数据丢失\n适合临时文件和缓存\n不占用磁盘空间\n减少磁盘 I/O\n\n\n\n\n3.2.5 Docker Compose 中的数据持久化\nversion: '3.8'\n\nservices:\n  db:\n    image: postgres:15\n    volumes:\n      # 命名 volume\n      - postgres-data:/var/lib/postgresql/data\n      # bind mount\n      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf\n    environment:\n      POSTGRES_PASSWORD: example\n\n  app:\n    image: myapp\n    volumes:\n      # 命名 volume\n      - app-data:/data\n      # bind mount（开发环境）\n      - ./src:/app/src\n      # tmpfs\n      - type: tmpfs\n        target: /tmp\n        size: 100m\n\nvolumes:\n  postgres-data:\n  app-data:\n\n\n3.2.6 数据备份和恢复\n\n3.2.6.1 备份 Volume\n# 创建临时容器备份 volume\ndocker run --rm -v my-data:/data -v $(pwd):/backup \\\n  alpine tar czf /backup/data-backup.tar.gz -C /data .\n\n# 使用 docker cp 备份\ndocker run --rm -v my-data:/data alpine tar czf - /data | \\\n  tar xzf - -C ./backup\n\n\n3.2.6.2 恢复 Volume\n# 从备份恢复\ndocker run --rm -v my-data:/data -v $(pwd):/backup \\\n  alpine tar xzf /backup/data-backup.tar.gz -C /data\n\n\n3.2.6.3 备份 Bind Mount\n# 直接复制\ncp -r /host/path ./backup/\n\n# 使用 tar\ntar czf backup.tar.gz /host/path\n\n\n\n3.2.7 数据迁移\n# 从 volume 迁移到 bind mount\ndocker run --rm -v my-volume:/source -v /host/dest:/dest \\\n  alpine sh -c \"cp -r /source/* /dest/\"\n\n# 从 bind mount 迁移到 volume\ndocker run --rm -v /host/source:/source -v my-volume:/dest \\\n  alpine sh -c \"cp -r /source/* /dest/\"",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Docker 使用</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#docker-网络配置",
+    "href": "chapter3.html#docker-网络配置",
+    "title": "3  Docker 使用",
+    "section": "3.3 Docker 网络配置",
+    "text": "3.3 Docker 网络配置\nDocker 网络允许容器之间以及容器与外部世界进行通信。\n\n3.3.1 网络类型\n\n3.3.1.1 Bridge 网络（桥接网络）\nBridge 是 Docker 的默认网络类型，适合单主机上的容器通信。\n# 创建 bridge 网络\ndocker network create my-bridge\n\n# 列出网络\ndocker network ls\n\n# 查看网络详细信息\ndocker network inspect my-bridge\n\n# 连接容器到网络\ndocker network connect my-bridge my-container\n\n# 断开容器与网络的连接\ndocker network disconnect my-bridge my-container\n\n# 删除网络\ndocker network rm my-bridge\n\n\n3.3.1.2 Host 网络\nHost 网络让容器使用主机的网络栈，容器没有独立的网络命名空间。\n# 使用 host 网络\ndocker run --network host nginx\n特点： - 容器直接使用主机 IP 和端口 - 网络性能最好 - 端口冲突风险高 - 不适用于所有平台（Windows/Mac）\n\n\n3.3.1.3 None 网络\nNone 网络禁用容器的所有网络功能。\n# 使用 none 网络\ndocker run --network none alpine ping -c1 127.0.0.1\n特点： - 完全隔离的网络环境 - 只能通过进程间通信访问 - 适合高度安全的场景\n\n\n3.3.1.4 Overlay 网络\nOverlay 网络支持跨多个 Docker 主机的容器通信。\n# 需要 Swarm 模式或外部键值存储\ndocker network create --driver overlay my-overlay\n\n# 创建加密的 overlay 网络\ndocker network create --driver overlay \\\n  --opt encrypted my-encrypted-overlay\n特点： - 支持跨主机通信 - 需要集群环境 - 适合微服务架构\n\n\n\n3.3.2 容器间通信\n\n3.3.2.1 通过容器名称通信\n# 创建自定义网络\ndocker network create my-network\n\n# 连接容器到网络\ndocker run -d --name web --network my-network nginx\ndocker run -d --name db --network my-network postgres\n\n# 在 web 容器中访问 db\ndocker exec web ping db\n\n\n3.3.2.2 通过 IP 地址通信\n# 查看容器 IP\ndocker inspect web | grep IPAddress\n\n# 使用 IP 访问\ndocker exec web ping 172.17.0.3\n\n\n\n3.3.3 端口映射\n# 映射单个端口\ndocker run -d -p 8080:80 nginx\n\n# 映射多个端口\ndocker run -d -p 8080:80 -p 8443:443 nginx\n\n# 绑定到特定接口\ndocker run -d -p 127.0.0.1:8080:80 nginx\n\n# 自动分配主机端口\ndocker run -d -p 80 nginx\n\n# 映射 UDP 端口\ndocker run -d -p 53:53/udp bind9\n\n\n3.3.4 DNS 配置\n# 自定义 DNS 服务器\ndocker run --dns 8.8.8.8 --dns 8.8.4.4 nginx\n\n# 使用主机的 DNS 配置\ndocker run --dns-search example.com nginx\n\n# 添加 DNS 搜索域\ndocker run --dns-search dev.example.com nginx\n\n\n3.3.5 Docker Compose 网络配置\nversion: '3.8'\n\nservices:\n  web:\n    image: nginx\n    ports:\n      - \"8080:80\"\n    networks:\n      - frontend\n      - backend\n\n  db:\n    image: postgres\n    networks:\n      - backend\n    environment:\n      POSTGRES_PASSWORD: example\n\n  cache:\n    image: redis\n    networks:\n      - backend\n\nnetworks:\n  frontend:\n    driver: bridge\n  backend:\n    driver: bridge\n    ipam:\n      config:\n        - subnet: 172.20.0.0/16\n\n\n3.3.6 网络最佳实践\n\n使用自定义网络：为不同的应用创建独立的网络\n使用容器名称：通过容器名称而不是 IP 地址进行通信\n限制端口暴露：只暴露必要的端口\n使用 overlay 网络：在集群环境中使用 overlay 网络\n网络安全：配置防火墙规则，限制容器访问",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Docker 使用</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#docker-compose",
+    "href": "chapter3.html#docker-compose",
+    "title": "3  Docker 使用",
+    "section": "3.4 Docker Compose",
+    "text": "3.4 Docker Compose\nDocker Compose 是一个用于定义和运行多容器 Docker 应用程序的工具。通过 Compose，您可以使用 YAML 文件来配置应用程序的服务。\n\n3.4.1 安装 Docker Compose\nDocker Compose 现在作为 Docker Desktop 的一部分，也可以单独安装：\n# 使用 curl 安装\nsudo curl -L \"https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)\" -o /usr/local/bin/docker-compose\nsudo chmod +x /usr/local/bin/docker-compose\n\n# 验证安装\ndocker-compose --version\n注意：最新版本的 Docker Desktop 已集成 Compose V2，使用 docker compose 命令（无连字符）。\n\n\n3.4.2 docker-compose.yml 基本结构\nversion: '3.8'  # 版本号\n\nservices:       # 服务定义\n  web:\n    image: nginx\n    ports:\n      - \"8080:80\"\n\n  db:\n    image: postgres\n    environment:\n      POSTGRES_PASSWORD: example\n\nvolumes:        # 卷定义\n  db-data:\n\nnetworks:       # 网络定义\n  frontend:\n    driver: bridge\n\n\n3.4.3 服务配置选项\n\n3.4.3.1 基本配置\nservices:\n  web:\n    # 指定镜像\n    image: nginx:latest\n\n    # 使用 Dockerfile 构建\n    build:\n      context: ./app\n      dockerfile: Dockerfile.dev\n      args:\n        BUILD_ENV: development\n\n    # 容器名称\n    container_name: my-web-app\n\n    # 端口映射\n    ports:\n      - \"8080:80\"\n      - \"8443:443\"\n\n    # 环境变量\n    environment:\n      - NODE_ENV=production\n      - DB_HOST=db\n      - DB_PASSWORD=secret\n\n    # 从文件加载环境变量\n    env_file:\n      - .env\n      - .env.local\n\n    # 命令覆盖\n    command: [\"nginx\", \"-g\", \"daemon off;\"]\n\n    # 入口点覆盖\n    entrypoint: [\"/docker-entrypoint.sh\"]\n\n    # 工作目录\n    working_dir: /app\n\n    # 用户\n    user: \"1000:1000\"\n\n    # 挂载卷\n    volumes:\n      - ./data:/data\n      - db-data:/var/lib/mysql\n      - type: bind\n        source: ./config\n        target: /app/config\n\n    # 网络\n    networks:\n      - frontend\n      - backend\n\n    # 依赖关系\n    depends_on:\n      - db\n      - redis\n\n    # 重启策略\n    restart: unless-stopped\n\n    # 健康检查\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost\"]\n      interval: 30s\n      timeout: 10s\n      retries: 3\n      start_period: 40s\n\n    # 资源限制\n    deploy:\n      resources:\n        limits:\n          cpus: '0.50'\n          memory: 512M\n        reservations:\n          cpus: '0.25'\n          memory: 256M\n\n    # 标签\n    labels:\n      - \"com.example.description=Web application\"\n\n\n3.4.3.2 卷配置\nservices:\n  db:\n    image: postgres\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:\n    driver: local\n    driver_opts:\n      type: none\n      o: bind\n      device: /host/path\n\n\n3.4.3.3 网络配置\nservices:\n  web:\n    networks:\n      - frontend\n\n  db:\n    networks:\n      - backend\n\nnetworks:\n  frontend:\n    driver: bridge\n    ipam:\n      config:\n        - subnet: 172.20.0.0/16\n\n  backend:\n    driver: bridge\n    internal: true  # 内部网络，无法访问外部\n\n\n\n3.4.4 Docker Compose 常用命令\n# 启动服务\ndocker compose up\n\n# 后台启动\ndocker compose up -d\n\n# 构建并启动\ndocker compose up --build\n\n# 查看服务状态\ndocker compose ps\n\n# 查看服务日志\ndocker compose logs\ndocker compose logs -f web  # 实时查看特定服务\ndocker compose logs --tail=100 web  # 查看最后 100 行\n\n# 停止服务\ndocker compose stop\n\n# 启动已停止的服务\ndocker compose start\n\n# 重启服务\ndocker compose restart\n\n# 停止并删除容器、网络\ndocker compose down\n\n# 停止并删除容器、网络、卷\ndocker compose down -v\n\n# 重新构建服务\ndocker compose build\n\n# 查看资源使用情况\ndocker compose top\n\n# 在服务中执行命令\ndocker compose exec web bash\ndocker compose exec db psql -U postgres\n\n# 查看配置\ndocker compose config\n\n# 拉取镜像\ndocker compose pull\n\n# 扩展服务（仅 Swarm 模式）\ndocker compose up --scale web=3\n\n\n3.4.5 多环境配置\n使用多个 Compose 文件支持不同环境：\n# 基础配置\ndocker-compose.yml\n\n# 开发环境覆盖\ndocker-compose.override.yml\n\n# 生产环境\ndocker-compose.prod.yml\n使用方法：\n# 开发环境（自动加载 override）\ndocker compose up\n\n# 生产环境\ndocker compose -f docker-compose.yml -f docker-compose.prod.yml up\n\n\n3.4.6 开发环境示例\nversion: '3.8'\n\nservices:\n  web:\n    build:\n      context: .\n      dockerfile: Dockerfile.dev\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./src:/app/src\n      - /app/node_modules\n    environment:\n      - NODE_ENV=development\n      - CHOKIDAR_USEPOLLING=true\n    command: npm run dev\n\n  db:\n    image: postgres:15\n    environment:\n      POSTGRES_USER: dev\n      POSTGRES_PASSWORD: dev\n      POSTGRES_DB: devdb\n    ports:\n      - \"5432:5432\"\n    volumes:\n      - postgres-dev-data:/var/lib/postgresql/data\n\n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n\nvolumes:\n  postgres-dev-data:\n\n\n3.4.7 生产环境示例\nversion: '3.8'\n\nservices:\n  web:\n    build:\n      context: .\n      dockerfile: Dockerfile.prod\n    ports:\n      - \"80:80\"\n    environment:\n      - NODE_ENV=production\n    restart: always\n    deploy:\n      replicas: 3\n      update_config:\n        parallelism: 1\n        delay: 10s\n      restart_policy:\n        condition: on-failure\n        delay: 5s\n        max_attempts: 3\n\n  db:\n    image: postgres:15\n    environment:\n      POSTGRES_USER: ${DB_USER}\n      POSTGRES_PASSWORD: ${DB_PASSWORD}\n      POSTGRES_DB: ${DB_NAME}\n    volumes:\n      - postgres-prod-data:/var/lib/postgresql/data\n    restart: always\n    secrets:\n      - db_password\n\n  redis:\n    image: redis:7-alpine\n    command: redis-server --requirepass ${REDIS_PASSWORD}\n    restart: always\n\n  nginx:\n    image: nginx:alpine\n    ports:\n      - \"443:443\"\n    volumes:\n      - ./nginx.conf:/etc/nginx/nginx.conf:ro\n      - ./ssl:/etc/nginx/ssl:ro\n    depends_on:\n      - web\n    restart: always\n\nvolumes:\n  postgres-prod-data:\n\nsecrets:\n  db_password:\n    file: ./secrets/db_password.txt",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Docker 使用</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#docker-最佳实践",
+    "href": "chapter3.html#docker-最佳实践",
+    "title": "3  Docker 使用",
+    "section": "3.5 Docker 最佳实践",
+    "text": "3.5 Docker 最佳实践\n本节介绍使用 Docker 的最佳实践，帮助您构建安全、高效、可维护的容器化应用。\n\n3.5.1 安全最佳实践\n\n3.5.1.1 1. 使用最小化基础镜像\n# ❌ 不推荐：使用完整的基础镜像\nFROM ubuntu:22.04\n\n# ✅ 推荐：使用精简的基础镜像\nFROM alpine:3.21\nFROM node:21-alpine\nFROM python:3.12-slim\n\n\n3.5.1.2 2. 运行非 root 用户\n# 创建非 root 用户\nRUN groupadd -r appuser && useradd --no-log-init -r -g appuser appuser\n\n# 切换到非 root 用户\nUSER appuser\n\n# 使用明确的 UID 和 GID\nUSER 1000:1000\n\n\n3.5.1.3 3. 扫描镜像漏洞\n# 使用 Docker Scout 扫描\ndocker scout quickstart\n\n# 扫描本地镜像\ndocker scout cves nginx:latest\n\n# 扫描构建上下文\ndocker scout quickcheck .\n\n# 在 CI/CD 中集成\ndocker buildx build --provenance=mode=max -t myapp:latest .\n\n\n3.5.1.4 4. 不要在镜像中存储敏感信息\n# ❌ 不推荐：硬编码密码\nENV DB_PASSWORD=secret123\n\n# ✅ 推荐：使用环境变量或 secrets\nENV DB_PASSWORD=${DB_PASSWORD}\n# 使用 Docker Compose secrets\nsecrets:\n  db_password:\n    file: ./secrets/db_password.txt\n\nservices:\n  app:\n    secrets:\n      - db_password\n\n\n3.5.1.5 5. 限制容器权限\n# 使用只读文件系统\ndocker run --read-only nginx\n\n# 删除所有能力\ndocker run --cap-drop ALL nginx\n\n# 只添加必要的能力\ndocker run --cap-drop ALL --cap-add NET_BIND_SERVICE nginx\n\n# 使用用户命名空间\ndocker run --userns=host nginx\n\n# 使用 SELinux/AppArmor\ndocker run --security-opt apparmor=docker-default nginx\n\n\n3.5.1.6 6. 使用签名镜像\n# 启用内容信任\nexport DOCKER_CONTENT_TRUST=1\n\n# 拉取已验证的镜像\ndocker pull nginx:latest\n\n# 推送已验证的镜像\ndocker push myregistry/myimage:latest\n\n\n\n3.5.2 性能优化\n\n3.5.2.1 1. 多阶段构建\n# 构建阶段\nFROM golang:1.21 AS builder\nWORKDIR /app\nCOPY . .\nRUN CGO_ENABLED=0 GOOS=linux go build -o server .\n\n# 运行阶段\nFROM alpine:latest\nWORKDIR /root/\nCOPY --from=builder /app/server .\nCMD [\"./server\"]\n\n\n3.5.2.2 2. 利用构建缓存\n# 将不常变化的指令放在前面\nCOPY package*.json ./\nRUN npm install\nCOPY . .\n\n\n3.5.2.3 3. 清理不必要的文件\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends nginx && \\\n    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*\n\n\n3.5.2.4 4. 使用 .dockerignore\nnode_modules\nnpm-debug.log\n.git\n.gitignore\n*.md\n\n\n3.5.2.5 5. 合并 RUN 指令\n# ❌ 不推荐：多个 RUN 指令\nRUN apt-get update\nRUN apt-get install -y nginx\nRUN apt-get clean\n\n# ✅ 推荐：合并为一个 RUN 指令\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends nginx && \\\n    rm -rf /var/lib/apt/lists/*\n\n\n3.5.2.6 6. 使用 BuildKit\n# 启用 BuildKit\nexport DOCKER_BUILDKIT=1\n\n# 使用 BuildKit 构建\ndocker build -t myapp:latest .\n\n# 使用 BuildKit 高级特性\n# syntax=docker/dockerfile:1\nFROM alpine\nRUN --mount=type=cache,target=/var/cache/apk \\\n    apk add --no-cache curl\n\n\n\n3.5.3 可维护性\n\n3.5.3.1 1. 使用标签\nLABEL maintainer=\"your-email@example.com\"\nLABEL version=\"1.0\"\nLABEL description=\"My application\"\n\n\n3.5.3.2 2. 固定版本号\n# ❌ 不推荐：使用 latest 标签\nFROM ubuntu:latest\n\n# ✅ 推荐：使用具体版本\nFROM ubuntu:22.04\n\n# ✅ 更好：使用摘要\nFROM ubuntu@sha256:a8560b36e8b8210634f77d9f7f9efd7ffa463e380b75e2e74aff4511df3ef88c\n\n\n3.5.3.3 3. 使用环境变量管理配置\nENV APP_VERSION=1.0.0\nENV APP_PORT=8080\nENV APP_HOME=/app\n\n\n3.5.3.4 4. 文档化 Dockerfile\n# Base image\nFROM node:21-alpine\n\n# Set working directory\nWORKDIR /app\n\n# Install dependencies\nCOPY package*.json ./\nRUN npm ci --only=production\n\n# Copy application code\nCOPY . .\n\n# Expose port\nEXPOSE 8080\n\n# Start application\nCMD [\"node\", \"server.js\"]\n\n\n3.5.3.5 5. 使用健康检查\nHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \\\n  CMD curl -f http://localhost/health || exit 1\n\n\n\n3.5.4 监控和日志\n\n3.5.4.1 1. 配置日志驱动\n# docker-compose.yml\nservices:\n  app:\n    logging:\n      driver: \"json-file\"\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n\n\n3.5.4.2 2. 使用结构化日志\n# 应用程序使用 JSON 格式日志\n{\"level\":\"info\",\"message\":\"Application started\",\"timestamp\":\"2024-01-01T00:00:00Z\"}\n\n\n3.5.4.3 3. 集成监控工具\nservices:\n  app:\n    image: myapp\n    deploy:\n      resources:\n        limits:\n          cpus: '0.50'\n          memory: 512M\n\n  prometheus:\n    image: prom/prometheus\n    volumes:\n      - ./prometheus.yml:/etc/prometheus/prometheus.yml\n\n  grafana:\n    image: grafana/grafana\n    ports:\n      - \"3000:3000\"\n\n\n\n3.5.5 CI/CD 集成\n\n3.5.5.1 1. 在 CI 中构建和测试\n# .github/workflows/docker.yml\nname: Docker Build and Push\n\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Set up Docker Buildx\n        uses: docker/setup-buildx-action@v2\n\n      - name: Build image\n        run: docker build -t myapp:${{ github.sha }} .\n\n      - name: Run tests\n        run: docker run --rm myapp:${{ github.sha }} npm test\n\n      - name: Scan for vulnerabilities\n        run: docker scout cves myapp:${{ github.sha }}\n\n      - name: Login to Docker Hub\n        if: github.event_name != 'pull_request'\n        uses: docker/login-action@v2\n        with:\n          username: ${{ secrets.DOCKER_USERNAME }}\n          password: ${{ secrets.DOCKER_PASSWORD }}\n\n      - name: Push to Docker Hub\n        if: github.event_name != 'pull_request'\n        run: |\n          docker tag myapp:${{ github.sha }} myapp:latest\n          docker push myapp:${{ github.sha }}\n          docker push myapp:latest\n\n\n3.5.5.2 2. 自动化镜像更新\n# 使用 Docker Scout 自动更新基础镜像\ndocker scout quickcheck\n\n\n\n3.5.6 容器生命周期管理\n\n3.5.6.1 1. 设置适当的重启策略\nservices:\n  app:\n    restart: unless-stopped  # 总是重启，除非手动停止\n    # restart: always         # 总是重启\n    # restart: on-failure     # 失败时重启\n    # restart: no             # 不自动重启（默认）\n\n\n3.5.6.2 2. 优雅关闭\n# 使用信号处理\nSTOPSIGNAL SIGTERM\n\n# 应用程序应该处理 SIGTERM 信号\n# 等待容器优雅关闭\ndocker stop --time=30 my-container\n\n\n3.5.6.3 3. 资源限制\nservices:\n  app:\n    deploy:\n      resources:\n        limits:\n          cpus: '0.50'\n          memory: 512M\n        reservations:\n          cpus: '0.25'\n          memory: 256M\n\n\n\n3.5.7 总结\n遵循这些最佳实践可以帮助您：\n\n提高安全性：通过最小化攻击面、限制权限、扫描漏洞\n优化性能：通过多阶段构建、利用缓存、清理不必要文件\n增强可维护性：通过版本控制、文档化、模块化设计\n简化部署：通过自动化、标准化、一致性\n提高可靠性：通过健康检查、监控、优雅关闭\n\n记住，最佳实践会随着技术发展而变化，保持学习和更新是关键。",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Docker 使用</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#下一步",
+    "href": "chapter3.html#下一步",
+    "title": "3  Docker 使用",
+    "section": "3.6 下一步",
+    "text": "3.6 下一步\n在掌握了 Docker 的基本使用方法后，您可以：\n\n深入学习 Docker Swarm 和 Kubernetes 等编排工具\n探索 Docker 安全的高级特性\n学习微服务架构和容器化最佳实践\n实践 DevOps 和 CI/CD 流程\n参与开源社区，贡献自己的经验\n\nDocker 的世界非常广阔，持续学习和实践是掌握它的关键。祝您在 Docker 的学习和使用之旅中取得成功！",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Docker 使用</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html",
+    "href": "chapter4.html",
+    "title": "4  Docker Dockerfile",
+    "section": "",
+    "text": "4.1 Dockerfile 简介\nDockerfile 是一个文本文件，包含了构建 Docker 镜像所需的所有指令。通过 Dockerfile，您可以自动化地创建一致且可重复的镜像，确保应用程序在不同环境中以相同的方式运行。",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#dockerfile-简介",
+    "href": "chapter4.html#dockerfile-简介",
+    "title": "4  Docker Dockerfile",
+    "section": "",
+    "text": "4.1.1 什么是 Dockerfile\nDockerfile 是一个由一系列指令组成的文本文件，用于定义如何构建 Docker 镜像。每个指令都会在镜像中创建一个新的层，最终组合成一个完整的镜像。\n\n\n4.1.2 Dockerfile 的作用\n\n自动化构建：通过脚本化的方式自动化镜像构建过程\n版本控制：可以将 Dockerfile 纳入版本控制系统\n环境一致性：确保开发、测试和生产环境的一致性\n可重复性：任何人都可以使用相同的 Dockerfile 构建出相同的镜像\n文档化：Dockerfile 本身就是应用部署的文档\n\n\n\n4.1.3 Dockerfile 基本结构\n# 语法指令（可选）\n# syntax=docker/dockerfile:1\n\n# 注释\n# 这是一个注释\n\n# 基础镜像（必需，必须在第一行或 ARG 之后）\nFROM &lt;image&gt;:&lt;tag&gt;\n\n# 维护者信息（可选，已废弃）\nMAINTAINER &lt;name&gt;\n\n# 构建参数\nARG &lt;name&gt;=&lt;default_value&gt;\n\n# 设置环境变量\nENV &lt;key&gt;=&lt;value&gt;\n\n# 设置工作目录\nWORKDIR &lt;path&gt;\n\n# 复制文件\nCOPY &lt;src&gt; &lt;dest&gt;\n\n# 添加文件\nADD &lt;src&gt; &lt;dest&gt;\n\n# 执行命令\nRUN &lt;command&gt;\n\n# 暴露端口\nEXPOSE &lt;port&gt;\n\n# 设置卷\nVOLUME &lt;path&gt;\n\n# 设置用户\nUSER &lt;user&gt;\n\n# 健康检查\nHEALTHCHECK &lt;command&gt;\n\n# 设置启动命令\nCMD [\"executable\", \"param1\", \"param2\"]\n\n# 设置入口点\nENTRYPOINT [\"executable\", \"param1\", \"param2\"]\n\n# 触发器指令\nONBUILD &lt;instruction&gt;\n\n# 设置停止信号\nSTOPSIGNAL &lt;signal&gt;\n\n# 设置默认 shell\nSHELL [\"executable\", \"param1\", \"param2\"]\n\n# 添加元数据\nLABEL &lt;key&gt;=&lt;value&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#dockerfile-指令详解",
+    "href": "chapter4.html#dockerfile-指令详解",
+    "title": "4  Docker Dockerfile",
+    "section": "4.2 Dockerfile 指令详解",
+    "text": "4.2 Dockerfile 指令详解\n\n4.2.1 FROM\nFROM 指令指定基础镜像，是 Dockerfile 的第一个必需指令。\n# 使用特定标签\nFROM ubuntu:22.04\nFROM nginx:1.25-alpine\n\n# 使用最新版本（不推荐用于生产环境）\nFROM python:latest\n\n# 使用摘要（确保版本一致性）\nFROM ubuntu@sha256:a8560b36e8b8210634f77d9f7f9efd7ffa463e380b75e2e74aff4511df3ef88c\n\n# 指定平台\nFROM --platform=linux/amd64 node:21\n\n# 多阶段构建：为构建阶段命名\nFROM golang:1.21 AS builder\nFROM alpine:latest AS runtime\n\n\n4.2.2 ARG\nARG 指令定义构建时的变量，只在构建过程中可用。\n# 定义构建参数\nARG VERSION=1.0.0\nARG BUILD_DATE\n\n# 在 FROM 之前使用（特殊用法）\nARG BASE_IMAGE=ubuntu:22.04\nFROM ${BASE_IMAGE}\n\n# 在后续指令中使用\nARG VERSION\nENV APP_VERSION=${VERSION}\n\n# 构建时传递参数\n# docker build --build-arg VERSION=2.0.0 -t myapp .\n\n\n4.2.3 ENV\nENV 指令设置环境变量，这些变量在容器运行时仍然存在。\n# 设置单个变量\nENV APP_ENV=production\n\n# 设置多个变量\nENV APP_ENV=production \\\n    APP_PORT=8080 \\\n    APP_HOST=0.0.0.0\n\n# 更新 PATH\nENV PATH=/usr/local/nginx/bin:$PATH\n\n# 使用环境变量\nENV NGINX_VERSION=1.25.0\nRUN apt-get install -y nginx=${NGINX_VERSION}\n\n\n4.2.4 WORKDIR\nWORKDIR 指令设置工作目录，后续的 RUN、CMD、ENTRYPOINT、COPY、ADD 指令都会在此目录下执行。\n# 设置工作目录\nWORKDIR /app\n\n# 如果目录不存在，会自动创建\nWORKDIR /app/data\n\n# 使用环境变量\nENV APP_HOME=/app\nWORKDIR ${APP_HOME}\n\n# 相对于当前工作目录\nWORKDIR /app\nWORKDIR data  # 结果是 /app/data\n\n\n4.2.5 RUN\nRUN 指令在镜像构建时执行命令，用于安装软件包、创建文件等。\n# Shell 形式（使用 /bin/sh -c）\nRUN apt-get update && apt-get install -y nginx\n\n# Exec 形式（不使用 shell）\nRUN [\"/bin/bash\", \"-c\", \"apt-get update && apt-get install -y nginx\"]\n\n# 多行命令\nRUN apt-get update && \\\n    apt-get install -y \\\n        curl \\\n        wget \\\n        vim && \\\n    rm -rf /var/lib/apt/lists/*\n\n# 使用 Here Document\nRUN &lt;&lt;EOF\napt-get update\napt-get install -y nginx\nEOF\n\n# 使用 BuildKit 缓存挂载\nRUN --mount=type=cache,target=/var/cache/apt \\\n    apt-get update && apt-get install -y gcc\n\n# 使用网络模式\nRUN --network=none \\\n    pip install --no-index /path/to/packages/*\n\n# 使用 secret 挂载\nRUN --mount=type=secret,id=aws \\\n    aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID\n\n\n4.2.6 COPY\nCOPY 指令从构建上下文复制文件到镜像中。\n# 复制文件\nCOPY app.py /app/\n\n# 复制目录\nCOPY ./src /app/src\n\n# 复制多个文件\nCOPY file1.txt file2.txt /app/\n\n# 使用通配符\nCOPY *.txt /app/\n\n# 从构建阶段复制（多阶段构建）\nCOPY --from=builder /app/build /app/\n\n# 复制时改变权限\nCOPY --chown=1000:1000 . /app\n\n# 只复制指定文件\nCOPY package.json package-lock.json ./\n\n\n4.2.7 ADD\nADD 指令与 COPY 类似，但支持额外的功能。\n# 复制本地文件\nADD app.py /app/\n\n# 从 URL 下载文件\nADD https://example.com/file.tar.gz /app/\n\n# 自动解压 tar 文件\nADD archive.tar.gz /app/  # 自动解压到 /app/\n\n# 复制目录\nADD ./src /app/src\n\n# 不推荐使用 ADD 复制本地文件，应该使用 COPY\n# ADD 只在需要下载或解压时使用\nADD vs COPY： - COPY：只支持复制本地文件，推荐用于大多数场景 - ADD：支持下载 URL、自动解压，仅在需要这些功能时使用\n\n\n4.2.8 CMD\nCMD 指令指定容器启动时默认执行的命令。\n# Exec 形式（推荐）\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\n\n# Shell 形式\nCMD nginx -g \"daemon off;\"\n\n# 作为 ENTRYPOINT 的参数\nCMD [\"--help\"]\n\n# 多个 CMD 只有最后一个生效\nCMD [\"echo\", \"hello\"]\nCMD [\"echo\", \"world\"]  # 只有这个会执行\n\n\n4.2.9 ENTRYPOINT\nENTRYPOINT 指令配置容器启动时运行的程序，不会被 docker run 的参数覆盖。\n# Exec 形式（推荐）\nENTRYPOINT [\"nginx\"]\n\n# Shell 形式\nENTRYPOINT nginx -g \"daemon off;\"\n\n# 与 CMD 组合使用\nENTRYPOINT [\"nginx\"]\nCMD [\"-g\", \"daemon off;\"]\n\n# 运行时覆盖\n# docker run --entrypoint bash my-image\nCMD vs ENTRYPOINT： - CMD：可以被 docker run 的参数覆盖 - ENTRYPOINT：不会被覆盖，除非使用 --entrypoint 标志 - 组合使用：ENTRYPOINT 作为主命令，CMD 作为默认参数\n\n\n4.2.10 EXPOSE\nEXPOSE 指令声明容器运行时监听的端口。\n# 声明单个端口\nEXPOSE 80\n\n# 声明多个端口\nEXPOSE 80 443\n\n# 声明端口和协议\nEXPOSE 80/tcp\nEXPOSE 53/udp\n\n# 注意：EXPOSE 只是声明，不会实际发布端口\n# 发布端口需要使用 docker run -p 或 Docker Compose 的 ports 配置\n\n\n4.2.11 VOLUME\nVOLUME 指令创建数据卷挂载点，用于数据持久化。\n# 创建数据卷\nVOLUME [\"/var/lib/mysql\"]\n\n# 创建多个数据卷\nVOLUME [\"/data\", \"/logs\", \"/config\"]\n\n# 使用 JSON 数组格式\nVOLUME [\"/var/log/nginx\"]\n\n# 注意：VOLUME 指令只是声明，实际挂载需要在运行时指定\n\n\n4.2.12 USER\nUSER 指令设置运行容器时使用的用户。\n# 创建用户\nRUN groupadd -r appuser && useradd --no-log-init -r -g appuser appuser\n\n# 切换到非 root 用户\nUSER appuser\n\n# 使用 UID 和 GID\nUSER 1000:1000\n\n# 使用用户名和组名\nUSER appuser:appgroup\n\n\n4.2.13 HEALTHCHECK\nHEALTHCHECK 指令定义健康检查命令。\n# 定义健康检查\nHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \\\n  CMD curl -f http://localhost/health || exit 1\n\n# 禁用健康检查\nHEALTHCHECK NONE\n\n# 参数说明：\n# --interval: 检查间隔（默认 30s）\n# --timeout: 超时时间（默认 30s）\n# --start-period: 启动宽限期（默认 0s）\n# --retries: 失败重试次数（默认 3次）\n\n\n4.2.14 LABEL\nLABEL 指令为镜像添加元数据。\n# 添加单个标签\nLABEL maintainer=\"your-email@example.com\"\n\n# 添加多个标签\nLABEL version=\"1.0\" \\\n      description=\"My application\" \\\n      author=\"Your Name\"\n\n# 使用 JSON 格式\nLABEL maintainer=\"John Doe &lt;john@example.com&gt;\" \\\n      version=\"1.0.0\" \\\n      description=\"This is a sample image\"\n\n# 查看标签\n# docker inspect my-image | grep -A 10 Labels\n\n\n4.2.15 ONBUILD\nONBUILD 指令在当前镜像被作为基础镜像时触发。\n# 定义 ONBUILD 指令\nONBUILD COPY . /app/src\nONBUILD RUN npm install\n\n# 当这个镜像被用作基础镜像时，这些指令会执行\n# FROM my-base-image\n\n\n4.2.16 SHELL\nSHELL 指令设置默认 shell。\n# 设置默认 shell\nSHELL [\"/bin/bash\", \"-c\"]\n\n# 在 Windows 上设置 PowerShell\nSHELL [\"powershell\", \"-command\"]\n\n# 影响 RUN、CMD、ENTRYPOINT 的 shell 形式\n\n\n4.2.17 STOPSIGNAL\nSTOPSIGNAL 指令设置发送给容器退出的系统调用信号。\n# 设置停止信号\nSTOPSIGNAL SIGTERM\n\n# 使用信号名称或数字\nSTOPSIGNAL 9  # SIGKILL\nSTOPSIGNAL SIGTERM\n\n\n4.2.18 MAINTAINER（已废弃）\nMAINTAINER 指令指定镜像的维护者，已被 LABEL 取代。\n# 已废弃的方式\nMAINTAINER your-email@example.com\n\n# 推荐的方式\nLABEL maintainer=\"your-email@example.com\"",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#dockerfile-高级特性",
+    "href": "chapter4.html#dockerfile-高级特性",
+    "title": "4  Docker Dockerfile",
+    "section": "4.3 Dockerfile 高级特性",
+    "text": "4.3 Dockerfile 高级特性\n\n4.3.1 环境变量替换\nDockerfile 支持在指令中使用环境变量。\n# 定义环境变量\nENV APP_VERSION=1.0.0\nENV APP_NAME=myapp\n\n# 使用环境变量\nWORKDIR /app/${APP_NAME}\nRUN echo ${APP_VERSION}\n\n# 支持的语法\n${variable}       # 简单替换\n${variable:-word} # 默认值\n${variable:+word} # 有值时使用\n${variable#pattern} # 删除最短匹配\n${variable##pattern} # 删除最长匹配\n${variable%pattern}  # 从后删除最短匹配\n${variable%%pattern} # 从后删除最长匹配\n${variable/pattern/replacement} # 替换第一个匹配\n${variable//pattern/replacement} # 替换所有匹配\n\n\n4.3.2 Shell 形式和 Exec 形式\nRUN、CMD、ENTRYPOINT 支持两种形式：\n# Shell 形式\nRUN apt-get update\nCMD echo \"hello\"\n\n# Exec 形式（推荐）\nRUN [\"apt-get\", \"update\"]\nCMD [\"echo\", \"hello\"]\n区别： - Shell 形式：使用 /bin/sh -c 执行，支持变量替换和通配符 - Exec 形式：直接执行，不使用 shell，性能更好\n\n\n4.3.3 多阶段构建\n多阶段构建允许您在一个 Dockerfile 中使用多个 FROM 指令，每个 FROM 开始一个新的构建阶段。\n# 第一阶段：构建\nFROM golang:1.21 AS builder\nWORKDIR /app\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 GOOS=linux go build -o server .\n\n# 第二阶段：运行\nFROM alpine:latest\nWORKDIR /root/\nCOPY --from=builder /app/server .\nCOPY --from=builder /app/config ./config\nRUN apk --no-cache add ca-certificates\nEXPOSE 8080\nCMD [\"./server\"]\n多阶段构建的优势： - 减小最终镜像大小 - 只包含运行时需要的文件 - 提高构建效率 - 支持并行构建\n\n\n4.3.4 .dockerignore 文件\n.dockerignore 文件用于排除不需要复制到镜像中的文件和目录。\n# 排除文件和目录\nnode_modules\nnpm-debug.log\n.git\n.gitignore\n*.md\n.env\n.env.local\n\n# 排除测试文件\ntest/\ntests/\n*_test.go\n\n# 排除文档\ndocs/\nREADME*\nLICENSE\n\n# 使用通配符\n*.log\n*.tmp\n\n# 排除特定目录\ndist/\nbuild/\n\n# 排除所有隐藏文件（除了 .dockerignore）\n.*\n!.dockerignore\n\n\n4.3.5 BuildKit 特性\nBuildKit 是 Docker 的下一代构建工具，提供了许多高级特性。\n# 启用 BuildKit\n# export DOCKER_BUILDKIT=1\n\n# 使用 BuildKit 缓存挂载\nRUN --mount=type=cache,target=/var/cache/apt \\\n    apt-get update && apt-get install -y gcc\n\n# 使用 secret 挂载\nRUN --mount=type=secret,id=gpg \\\n    gpg --import /run/secrets/gpg\n\n# 使用 ssh 挂载\nRUN --mount=type=ssh \\\n    git clone git@github.com:user/repo.git\n\n# 使用网络模式\nRUN --network=none \\\n    pip install --no-index /path/to/packages/\n\n# 使用 tmpfs 挂载\nRUN --mount=type=tmpfs,target=/tmp \\\n    ./build.sh",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#dockerfile-最佳实践",
+    "href": "chapter4.html#dockerfile-最佳实践",
+    "title": "4  Docker Dockerfile",
+    "section": "4.4 Dockerfile 最佳实践",
+    "text": "4.4 Dockerfile 最佳实践\n\n4.4.1 1. 选择合适的基础镜像\n# ❌ 不推荐：使用完整的基础镜像\nFROM ubuntu:22.04\n\n# ✅ 推荐：使用精简的基础镜像\nFROM alpine:3.21\nFROM node:21-alpine\nFROM python:3.12-slim\n\n# ✅ 更好：使用特定的版本\nFROM node:21.7.0-alpine\n\n\n4.4.2 2. 最小化层数\n# ❌ 不推荐：多个 RUN 指令\nRUN apt-get update\nRUN apt-get install -y nginx\nRUN apt-get clean\n\n# ✅ 推荐：合并为一个 RUN 指令\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends nginx && \\\n    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*\n\n\n4.4.3 3. 利用构建缓存\n# ❌ 不推荐：不利用缓存\nCOPY . .\nRUN npm install\n\n# ✅ 推荐：将不常变化的指令放在前面\nCOPY package*.json ./\nRUN npm install\nCOPY . .\n\n\n4.4.4 4. 清理不必要的文件\n# ✅ 推荐：清理包管理器缓存\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends curl && \\\n    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*\n\n# ✅ 推荐：清理 Python 缓存\nRUN pip install --no-cache-dir requests\n\n\n4.4.5 5. 使用多阶段构建\n# ✅ 推荐：使用多阶段构建减小镜像大小\nFROM golang:1.21 AS builder\nWORKDIR /app\nCOPY . .\nRUN CGO_ENABLED=0 go build -o server .\n\nFROM alpine:latest\nWORKDIR /root/\nCOPY --from=builder /app/server .\nCMD [\"./server\"]\n\n\n4.4.6 6. 使用非 root 用户\n# ✅ 推荐：创建并使用非 root 用户\nRUN groupadd -r appuser && useradd --no-log-init -r -g appuser appuser\nUSER appuser\n\n\n4.4.7 7. 固定版本号\n# ❌ 不推荐：使用 latest 标签\nFROM ubuntu:latest\n\n# ✅ 推荐：使用具体版本\nFROM ubuntu:22.04\n\n# ✅ 更好：使用摘要\nFROM ubuntu@sha256:a8560b36e8b8210634f77d9f7f9efd7ffa463e380b75e2e74aff4511df3ef88c\n\n\n4.4.8 8. 使用 .dockerignore\n# 排除不必要的文件\nnode_modules\n.git\n*.md\n.env\n\n\n4.4.9 9. 添加健康检查\n# ✅ 推荐：添加健康检查\nHEALTHCHECK --interval=30s --timeout=3s --retries=3 \\\n  CMD curl -f http://localhost/health || exit 1\n\n\n4.4.10 10. 使用标签\n# ✅ 推荐：添加元数据标签\nLABEL maintainer=\"your-email@example.com\"\nLABEL version=\"1.0.0\"\nLABEL description=\"My application\"",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#实际应用示例",
+    "href": "chapter4.html#实际应用示例",
+    "title": "4  Docker Dockerfile",
+    "section": "4.5 实际应用示例",
+    "text": "4.5 实际应用示例\n\n4.5.1 Python 应用\n# syntax=docker/dockerfile:1\nFROM python:3.12-slim\n\n# 设置工作目录\nWORKDIR /app\n\n# 设置环境变量\nENV PYTHONDONTWRITEBYTECODE=1 \\\n    PYTHONUNBUFFERED=1\n\n# 安装系统依赖\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends gcc && \\\n    rm -rf /var/lib/apt/lists/*\n\n# 复制依赖文件\nCOPY requirements.txt .\n\n# 安装 Python 依赖\nRUN pip install --no-cache-dir -r requirements.txt\n\n# 复制应用代码\nCOPY . .\n\n# 创建非 root 用户\nRUN useradd --no-log-init -m appuser && \\\n    chown -R appuser:appuser /app\nUSER appuser\n\n# 暴露端口\nEXPOSE 8000\n\n# 健康检查\nHEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\\n  CMD curl -f http://localhost:8000/health || exit 1\n\n# 启动命令\nCMD [\"python\", \"app.py\"]\n\n\n4.5.2 Node.js 应用\n# syntax=docker/dockerfile:1\nFROM node:21-alpine AS builder\n\nWORKDIR /app\n\n# 复制依赖文件\nCOPY package*.json ./\n\n# 安装依赖\nRUN npm ci --only=production\n\n# 复制源代码\nCOPY . .\n\n# 构建应用\nRUN npm run build\n\n# 生产镜像\nFROM node:21-alpine\n\nWORKDIR /app\n\n# 从构建阶段复制依赖和构建产物\nCOPY --from=builder /app/node_modules ./node_modules\nCOPY --from=builder /app/dist ./dist\n\n# 创建非 root 用户\nRUN addgroup -g 1001 -S nodejs && \\\n    adduser -S nodejs -u 1001\nUSER nodejs\n\n# 暴露端口\nEXPOSE 3000\n\n# 健康检查\nHEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\\n  CMD wget --no-verbose --tries=1 --spider http://localhost:3000/health || exit 1\n\n# 启动命令\nCMD [\"node\", \"dist/index.js\"]\n\n\n4.5.3 Go 应用\n# syntax=docker/dockerfile:1\n# 构建阶段\nFROM golang:1.21-alpine AS builder\n\nWORKDIR /app\n\n# 安装构建依赖\nRUN apk add --no-cache git ca-certificates\n\n# 复制依赖文件\nCOPY go.mod go.sum ./\n\n# 下载依赖\nRUN go mod download\n\n# 复制源代码\nCOPY . .\n\n# 构建应用\nRUN CGO_ENABLED=0 GOOS=linux go build -ldflags=\"-w -s\" -o server .\n\n# 运行阶段\nFROM alpine:latest\n\n# 安装 CA 证书\nRUN apk --no-cache add ca-certificates tzdata\n\n# 设置时区\nENV TZ=Asia/Shanghai\n\nWORKDIR /root/\n\n# 从构建阶段复制二进制文件\nCOPY --from=builder /app/server .\n\n# 创建非 root 用户\nRUN addgroup -g 1000 appuser && \\\n    adduser -D -u 1000 -G appuser appuser && \\\n    chown -R appuser:appuser /root\nUSER appuser\n\n# 暴露端口\nEXPOSE 8080\n\n# 健康检查\nHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \\\n  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1\n\n# 启动命令\nCMD [\"./server\"]\n\n\n4.5.4 Java 应用\n# syntax=docker/dockerfile:1\n# 构建阶段\nFROM maven:3.9-eclipse-temurin-21 AS builder\n\nWORKDIR /app\n\n# 复制 Maven 配置\nCOPY pom.xml .\n\n# 下载依赖（利用缓存）\nRUN mvn dependency:go-offline -B\n\n# 复制源代码\nCOPY src ./src\n\n# 构建应用\nRUN mvn package -DskipTests\n\n# 运行阶段\nFROM eclipse-temurin:21-jre-alpine\n\nWORKDIR /app\n\n# 从构建阶段复制 JAR 文件\nCOPY --from=builder /app/target/*.jar app.jar\n\n# 创建非 root 用户\nRUN addgroup -S spring && adduser -S spring -G spring\nUSER spring:spring\n\n# 暴露端口\nEXPOSE 8080\n\n# 健康检查\nHEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \\\n  CMD curl -f http://localhost:8080/actuator/health || exit 1\n\n# JVM 参数\nENV JAVA_OPTS=\"-Xmx512m -Xms256m\"\n\n# 启动命令\nENTRYPOINT [\"sh\", \"-c\", \"java $JAVA_OPTS -jar app.jar\"]\n\n\n4.5.5 Nginx 自定义配置\n# syntax=docker/dockerfile:1\nFROM nginx:alpine\n\n# 复制自定义配置\nCOPY nginx.conf /etc/nginx/nginx.conf\nCOPY conf.d/ /etc/nginx/conf.d/\n\n# 复制静态文件\nCOPY static/ /usr/share/nginx/html/\n\n# 创建非 root 用户\nRUN addgroup -S nginx && \\\n    adduser -S -D -H -u 1010 -h /usr/share/nginx/html -s /sbin/nologin -G nginx -g nginx nginx && \\\n    chown -R nginx:nginx /usr/share/nginx/html && \\\n    chown -R nginx:nginx /var/cache/nginx && \\\n    chown -R nginx:nginx /var/log/nginx && \\\n    chown -R nginx:nginx /etc/nginx/conf.d && \\\n    touch /var/run/nginx.pid && \\\n    chown -R nginx:nginx /var/run/nginx.pid\nUSER nginx\n\n# 暴露端口\nEXPOSE 80 443\n\n# 健康检查\nHEALTHCHECK --interval=30s --timeout=3s --retries=3 \\\n  CMD wget --no-verbose --tries=1 --spider http://localhost/health || exit 1\n\n# 启动命令\nCMD [\"nginx\", \"-g\", \"daemon off;\"]",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#dockerfile-优化技巧",
+    "href": "chapter4.html#dockerfile-优化技巧",
+    "title": "4  Docker Dockerfile",
+    "section": "4.6 Dockerfile 优化技巧",
+    "text": "4.6 Dockerfile 优化技巧\n\n4.6.1 1. 减小镜像大小\n# 使用 alpine 基础镜像\nFROM alpine:3.21\n\n# 清理不必要的文件\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends curl && \\\n    rm -rf /var/lib/apt/lists/*\n\n# 使用多阶段构建\nFROM golang:1.21 AS builder\n# ... 构建代码 ...\nFROM scratch\nCOPY --from=builder /app/server .\nCMD [\"./server\"]\n\n\n4.6.2 2. 加快构建速度\n# 利用构建缓存\nCOPY package*.json ./\nRUN npm install\nCOPY . .\n\n# 使用 BuildKit 缓存挂载\nRUN --mount=type=cache,target=/var/cache/apt \\\n    apt-get update && apt-get install -y gcc\n\n# 并行构建\nFROM golang:1.21 AS builder1\n# ... 构建部分 1 ...\nFROM golang:1.21 AS builder2\n# ... 构建部分 2 ...\n\n\n4.6.3 3. 提高安全性\n# 使用非 root 用户\nRUN useradd -m appuser\nUSER appuser\n\n# 使用特定版本的基础镜像\nFROM nginx:1.25.3-alpine\n\n# 扫描漏洞\n# docker scout cves my-image:latest\n\n\n4.6.4 4. 提高可维护性\n# 使用 ARG 管理版本\nARG NGINX_VERSION=1.25.0\nFROM nginx:${NGINX_VERSION}-alpine\n\n# 使用 ENV 管理配置\nENV APP_VERSION=1.0.0\nENV APP_ENV=production\n\n# 添加标签\nLABEL maintainer=\"your-email@example.com\" \\\n      version=\"${APP_VERSION}\" \\\n      description=\"My application\"\n\n# 添加注释\n# 安装系统依赖\nRUN apt-get update && apt-get install -y curl",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#构建和运行",
+    "href": "chapter4.html#构建和运行",
+    "title": "4  Docker Dockerfile",
+    "section": "4.7 构建和运行",
+    "text": "4.7 构建和运行\n\n4.7.1 构建镜像\n# 基本构建\ndocker build -t myapp:latest .\n\n# 指定 Dockerfile\ndocker build -f Dockerfile.prod -t myapp:prod .\n\n# 传递构建参数\ndocker build --build-arg VERSION=2.0.0 -t myapp .\n\n# 使用 BuildKit\nexport DOCKER_BUILDKIT=1\ndocker build -t myapp .\n\n# 不使用缓存\ndocker build --no-cache -t myapp .\n\n# 使用多架构构建\ndocker buildx build --platform linux/amd64,linux/arm64 -t myapp:latest .\n\n\n4.7.2 运行容器\n# 基本运行\ndocker run -d myapp:latest\n\n# 映射端口\ndocker run -d -p 8080:8080 myapp:latest\n\n# 挂载卷\ndocker run -d -v /host/data:/app/data myapp:latest\n\n# 设置环境变量\ndocker run -d -e APP_ENV=production myapp:latest\n\n# 覆盖启动命令\ndocker run -d myapp:latest ./server --port=8080\n\n# 交互式运行\ndocker run -it myapp:latest bash",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#总结",
+    "href": "chapter4.html#总结",
+    "title": "4  Docker Dockerfile",
+    "section": "4.8 总结",
+    "text": "4.8 总结\nDockerfile 是 Docker 的核心概念之一，掌握 Dockerfile 的编写对于高效使用 Docker 至关重要。通过本章节的学习，您应该能够：\n\n理解 Dockerfile 的基本结构和语法\n掌握常用指令的使用方法\n理解 Dockerfile 的高级特性\n应用最佳实践编写高效的 Dockerfile\n为不同类型的应用编写 Dockerfile\n\n记住，编写好的 Dockerfile 需要不断实践和优化。随着经验的积累，您将能够编写出更安全、更高效、更易维护的 Dockerfile。",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter4.html#下一步",
+    "href": "chapter4.html#下一步",
+    "title": "4  Docker Dockerfile",
+    "section": "4.9 下一步",
+    "text": "4.9 下一步\n在掌握了 Dockerfile 的编写后，您可以：\n\n深入学习 Docker Compose 和容器编排\n探索 Docker 安全的高级特性\n学习 CI/CD 流程中的 Docker 使用\n研究微服务架构中的容器化\n参与开源项目，实践 Docker 最佳实践\n\n继续探索 Docker 的更多可能性，让容器化技术为您的开发和部署带来便利！",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Docker Dockerfile</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html",
+    "href": "chapter5.html",
+    "title": "5  Docker Compose",
+    "section": "",
+    "text": "5.1 Docker Compose 简介\nDocker Compose 是一个用于定义和运行多容器 Docker 应用程序的工具。通过 Compose，您可以使用 YAML 文件来配置应用程序的服务、网络和卷，然后使用一个简单的命令创建和启动所有服务。",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-简介",
+    "href": "chapter5.html#docker-compose-简介",
+    "title": "5  Docker Compose",
+    "section": "",
+    "text": "5.1.1 什么是 Docker Compose\nDocker Compose 是一个用于定义和运行多容器 Docker 应用程序的工具。它允许您使用 YAML 文件（通常命名为 docker-compose.yml 或 compose.yaml）来配置应用程序的服务、网络和卷，然后使用一个简单的命令创建和启动所有服务。\n\n\n5.1.2 Docker Compose 的作用\n\n简化开发：一键启动整个应用栈，包括数据库、缓存、Web 服务器等\n环境一致性：确保开发、测试和生产环境使用相同的配置\n版本控制：将配置文件纳入版本控制系统\n团队协作：共享配置，让团队成员快速启动开发环境\nCI/CD 集成：轻松集成到持续集成和持续部署流程\n\n\n\n5.1.3 Docker Compose 版本\nDocker Compose 有两个主要版本：\n\nDocker Compose V1：使用 docker-compose 命令（带连字符）\nDocker Compose V2：作为 Docker CLI 的一部分，使用 docker compose 命令（不带连字符）\n\n推荐使用 V2 版本，它提供了更好的性能和更多功能。\n\n\n5.1.4 安装 Docker Compose\n如果您使用的是 Docker Desktop，Docker Compose 已经包含在内。对于 Linux 用户，可以单独安装：\n# 使用 curl 安装\nsudo curl -L \"https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)\" -o /usr/local/bin/docker-compose\nsudo chmod +x /usr/local/bin/docker-compose\n\n# 验证安装\ndocker compose version",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose.yml-基本结构",
+    "href": "chapter5.html#docker-compose.yml-基本结构",
+    "title": "5  Docker Compose",
+    "section": "5.2 docker-compose.yml 基本结构",
+    "text": "5.2 docker-compose.yml 基本结构\n\n5.2.1 文件结构\nversion: '3.8'  # 版本号（可选，新版本 Compose 不再需要）\n\nservices:       # 服务定义（必需）\n  web:\n    image: nginx\n    ports:\n      - \"8080:80\"\n\n  db:\n    image: postgres:15\n    environment:\n      POSTGRES_PASSWORD: example\n\nvolumes:        # 卷定义\n  db-data:\n\nnetworks:       # 网络定义\n  frontend:\n    driver: bridge\n\n\n5.2.2 服务配置选项\n\n5.2.2.1 基本配置\nservices:\n  web:\n    # 指定镜像\n    image: nginx:latest\n\n    # 指定容器名称\n    container_name: my-web-app\n\n    # 端口映射\n    ports:\n      - \"8080:80\"\n      - \"8443:443\"\n\n    # 环境变量\n    environment:\n      - NODE_ENV=production\n      - DB_HOST=db\n      - DB_PASSWORD=secret\n\n    # 从文件加载环境变量\n    env_file:\n      - .env\n      - .env.local\n\n    # 命令覆盖\n    command: [\"nginx\", \"-g\", \"daemon off;\"]\n\n    # 入口点覆盖\n    entrypoint: [\"/docker-entrypoint.sh\"]\n\n    # 工作目录\n    working_dir: /app\n\n    # 用户\n    user: \"1000:1000\"\n\n    # 挂载卷\n    volumes:\n      - ./data:/data\n      - db-data:/var/lib/mysql\n\n    # 网络\n    networks:\n      - frontend\n      - backend\n\n    # 依赖关系\n    depends_on:\n      - db\n      - redis\n\n    # 重启策略\n    restart: unless-stopped\n\n    # 健康检查\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost\"]\n      interval: 30s\n      timeout: 10s\n      retries: 3\n      start_period: 40s\n\n\n5.2.2.2 构建配置\nservices:\n  web:\n    build:\n      # 构建上下文\n      context: ./app\n\n      # Dockerfile 路径\n      dockerfile: Dockerfile.dev\n\n      # 构建参数\n      args:\n        BUILD_ENV: development\n        VERSION: 1.0.0\n\n      # 构建目标（多阶段构建）\n      target: builder\n\n      # 标签\n      labels:\n        com.example.description: \"Web application\"\n\n      # 缓存设置\n      cache_from:\n        - alpine:latest\n\n      # 网络模式\n      network: host\n\n      # 内存限制\n      shm_size: '100mb'\n\n    # 或者使用简短形式\n    build: ./app\n\n\n5.2.2.3 资源限制\nservices:\n  app:\n    image: myapp\n    deploy:\n      resources:\n        # 资源限制\n        limits:\n          cpus: '0.50'\n          memory: 512M\n\n        # 资源预留\n        reservations:\n          cpus: '0.25'\n          memory: 256M\n\n\n5.2.2.4 卷配置\nservices:\n  db:\n    image: postgres:15\n    volumes:\n      # 命名卷\n      - db-data:/var/lib/postgresql/data\n\n      # 绑定挂载\n      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf\n\n      # 只读挂载\n      - ./data:/data:ro\n\n      # 长格式配置\n      - type: bind\n        source: ./config\n        target: /app/config\n        read_only: true\n\n      # 匿名卷\n      - /var/lib/mysql\n\n\n5.2.2.5 网络配置\nservices:\n  web:\n    image: nginx\n    networks:\n      - frontend\n      - backend\n\n      # 网络别名\n      - network-alias:\n          aliases:\n            - web\n            - www\n\nnetworks:\n  frontend:\n    driver: bridge\n\n  backend:\n    driver: bridge\n    internal: true  # 内部网络，无法访问外部\n\n\n5.2.2.6 依赖关系\nservices:\n  web:\n    image: myapp\n    depends_on:\n      # 短格式\n      - db\n      - redis\n\n      # 长格式\n      db:\n        condition: service_healthy\n        restart: true\n      redis:\n        condition: service_started\n\n  db:\n    image: postgres:15\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n  redis:\n    image: redis:alpine\n\n\n5.2.2.7 日志配置\nservices:\n  web:\n    image: nginx\n    logging:\n      driver: \"json-file\"\n      options:\n        max-size: \"10m\"\n        max-file: \"3\"\n        labels: \"production\"\n        env: \"os\"\n\n\n5.2.2.8 配置和密钥\nservices:\n  app:\n    image: myapp\n    configs:\n      # 短格式\n      - my_config\n\n      # 长格式\n      - source: my_config\n        target: /app/config\n        uid: \"1000\"\n        gid: \"1000\"\n        mode: 0440\n\n    secrets:\n      - db_password\n\nconfigs:\n  my_config:\n    file: ./config/app.conf\n\nsecrets:\n  db_password:\n    file: ./secrets/db_password.txt",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-常用命令",
+    "href": "chapter5.html#docker-compose-常用命令",
+    "title": "5  Docker Compose",
+    "section": "5.3 Docker Compose 常用命令",
+    "text": "5.3 Docker Compose 常用命令\n\n5.3.1 启动和管理服务\n# 启动服务\ndocker compose up\n\n# 后台启动\ndocker compose up -d\n\n# 构建并启动\ndocker compose up --build\n\n# 强制重新构建\ndocker compose up --build --force-recreate\n\n# 查看服务状态\ndocker compose ps\n\n# 查看服务详细信息\ndocker compose ps -a\n\n# 查看资源使用情况\ndocker compose top\n\n\n5.3.2 停止和重启服务\n# 停止服务\ndocker compose stop\n\n# 停止并删除容器、网络\ndocker compose down\n\n# 停止并删除容器、网络、卷\ndocker compose down -v\n\n# 停止并删除容器、网络、卷、镜像\ndocker compose down --rmi all\n\n# 重启服务\ndocker compose restart\n\n# 重启特定服务\ndocker compose restart web\n\n# 杀死服务\ndocker compose kill\n\n# 杀死特定服务\ndocker compose kill -s SIGINT web\n\n\n5.3.3 构建和管理镜像\n# 构建服务\ndocker compose build\n\n# 构建特定服务\ndocker compose build web\n\n# 强制重新构建\ndocker compose build --no-cache\n\n# 构建并推送镜像\ndocker compose build --push\n\n# 拉取镜像\ndocker compose pull\n\n# 拉取特定服务镜像\ndocker compose pull web\n\n\n5.3.4 查看日志\n# 查看所有服务日志\ndocker compose logs\n\n# 查看特定服务日志\ndocker compose logs web\n\n# 实时查看日志\ndocker compose logs -f\n\n# 查看最后 100 行日志\ndocker compose logs --tail=100\n\n# 查看带有时间戳的日志\ndocker compose logs -t\n\n# 查看多个服务的日志\ndocker compose logs web db\n\n\n5.3.5 执行命令\n# 在服务中执行命令\ndocker compose exec web bash\n\n# 在服务中执行单条命令\ndocker compose exec web ls -la\n\n# 在不启动 TTY 的情况下执行命令\ndocker compose exec -T web python script.py\n\n# 运行一次性命令\ndocker compose run web python script.py\n\n# 运行一次性命令并删除容器\ndocker compose run --rm web python script.py\n\n# 运行交互式命令\ndocker compose run --rm -it web bash\n\n\n5.3.6 查看和检查配置\n# 验证配置文件\ndocker compose config\n\n# 查看最终配置\ndocker compose config --resolve-image-digests\n\n# 查看服务之间的依赖关系\ndocker compose config --services\n\n# 查看配置中的环境变量\ndocker compose config --env\n\n# 验证 Compose 文件\ndocker compose config -q\n\n\n5.3.7 扩展和缩放\n# 扩展服务（仅 Swarm 模式）\ndocker compose up --scale web=3\n\n# 查看服务副本\ndocker compose ps\n\n\n5.3.8 其他有用命令\n# 查看服务的事件\ndocker compose events\n\n# 暂停服务\ndocker compose pause\n\n# 恢复服务\ndocker compose unpause\n\n# 查看服务端口\ndocker compose port web 80\n\n# 导出配置\ndocker compose config &gt; docker-compose.export.yml\n\n# 创建服务但不启动\ndocker compose create",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-网络配置",
+    "href": "chapter5.html#docker-compose-网络配置",
+    "title": "5  Docker Compose",
+    "section": "5.4 Docker Compose 网络配置",
+    "text": "5.4 Docker Compose 网络配置\n\n5.4.1 默认网络\n当 Compose 文件没有声明网络时，Compose 会创建一个默认网络：\nservices:\n  web:\n    image: nginx\n这相当于：\nservices:\n  web:\n    image: nginx\n    networks:\n      default: {}\n\nnetworks:\n  default: {}\n\n\n5.4.2 自定义网络\nservices:\n  web:\n    image: nginx\n    networks:\n      - frontend\n      - backend\n\n  db:\n    image: postgres\n    networks:\n      - backend\n\nnetworks:\n  frontend:\n    driver: bridge\n\n  backend:\n    driver: bridge\n    internal: true\n\n\n5.4.3 网络驱动选项\nnetworks:\n  frontend:\n    driver: bridge\n    driver_opts:\n      com.docker.network.bridge.host_binding_ipv4: \"127.0.0.1\"\n      com.docker.network.bridge.name: \"my-bridge\"\n\n  backend:\n    driver: overlay\n    attachable: true\n    ipam:\n      driver: default\n      config:\n        - subnet: 172.20.0.0/16\n          ip_range: 172.20.5.0/24\n          gateway: 172.20.5.254\n\n\n5.4.4 外部网络\nservices:\n  proxy:\n    image: nginx\n    networks:\n      - outside\n\nnetworks:\n  outside:\n    external: true\n\n\n5.4.5 IPv6 网络\nnetworks:\n  ipv6net:\n    enable_ipv6: true\n    ipam:\n      driver: default\n      config:\n        - subnet: 2001:db8:1::/64",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-卷配置",
+    "href": "chapter5.html#docker-compose-卷配置",
+    "title": "5  Docker Compose",
+    "section": "5.5 Docker Compose 卷配置",
+    "text": "5.5 Docker Compose 卷配置\n\n5.5.1 命名卷\nservices:\n  db:\n    image: postgres:15\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:\n    driver: local\n\n\n5.5.2 绑定挂载\nservices:\n  web:\n    image: nginx\n    volumes:\n      - ./html:/usr/share/nginx/html\n      - ./nginx.conf:/etc/nginx/nginx.conf:ro\n\n\n5.5.3 卷驱动选项\nservices:\n  db:\n    image: postgres:15\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:\n    driver: local\n    driver_opts:\n      type: none\n      o: bind\n      device: /host/path\n\n\n5.5.4 外部卷\nservices:\n  db:\n    image: postgres:15\n    volumes:\n      - external-data:/var/lib/postgresql/data\n\nvolumes:\n  external-data:\n    external: true\n\n\n5.5.5 卷标签\nvolumes:\n  db-data:\n    labels:\n      com.example.description: \"Database data\"\n      com.example.department: \"Database\"",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-环境变量",
+    "href": "chapter5.html#docker-compose-环境变量",
+    "title": "5  Docker Compose",
+    "section": "5.6 Docker Compose 环境变量",
+    "text": "5.6 Docker Compose 环境变量\n\n5.6.1 使用环境变量\nservices:\n  web:\n    image: nginx\n    ports:\n      - \"${WEB_PORT:-8080}:80\"\n    environment:\n      - NODE_ENV=${NODE_ENV:-development}\n      - DB_HOST=${DB_HOST}\n      - DB_PASSWORD=${DB_PASSWORD}\n\n\n5.6.2 从文件加载环境变量\nservices:\n  web:\n    env_file:\n      - .env\n      - .env.local\n.env 文件示例：\nWEB_PORT=8080\nNODE_ENV=development\nDB_HOST=db\nDB_PASSWORD=secret\n\n\n5.6.3 环境变量优先级\n\nCompose 文件中的 environment 值\nShell 环境变量\n.env 文件中的值\n变量的默认值",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-实际应用示例",
+    "href": "chapter5.html#docker-compose-实际应用示例",
+    "title": "5  Docker Compose",
+    "section": "5.7 Docker Compose 实际应用示例",
+    "text": "5.7 Docker Compose 实际应用示例\n\n5.7.1 Web 应用示例\nversion: '3.8'\n\nservices:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      - NODE_ENV=development\n      - MONGO_URI=mongodb://mongo:27017/myapp\n    volumes:\n      - ./src:/app/src\n      - /app/node_modules\n    depends_on:\n      - mongo\n      - redis\n\n  mongo:\n    image: mongo:7\n    ports:\n      - \"27017:27017\"\n    volumes:\n      - mongo-data:/data/db\n\n  redis:\n    image: redis:7-alpine\n    ports:\n      - \"6379:6379\"\n    volumes:\n      - redis-data:/data\n\nvolumes:\n  mongo-data:\n  redis-data:\n\n\n5.7.2 生产环境示例\nversion: '3.8'\n\nservices:\n  web:\n    build:\n      context: .\n      dockerfile: Dockerfile.prod\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    environment:\n      - NODE_ENV=production\n      - MONGO_URI=mongodb://mongo:27017/myapp\n    depends_on:\n      - mongo\n      - redis\n    restart: always\n    deploy:\n      replicas: 3\n      resources:\n        limits:\n          cpus: '0.50'\n          memory: 512M\n        reservations:\n          cpus: '0.25'\n          memory: 256M\n\n  mongo:\n    image: mongo:7\n    volumes:\n      - mongo-data:/data/db\n    restart: always\n\n  redis:\n    image: redis:7-alpine\n    command: redis-server --requirepass ${REDIS_PASSWORD}\n    volumes:\n      - redis-data:/data\n    restart: always\n\n  nginx:\n    image: nginx:alpine\n    ports:\n      - \"443:443\"\n    volumes:\n      - ./nginx.conf:/etc/nginx/nginx.conf:ro\n      - ./ssl:/etc/nginx/ssl:ro\n    depends_on:\n      - web\n    restart: always\n\nvolumes:\n  mongo-data:\n  redis-data:\n\n\n5.7.3 微服务架构示例\nversion: '3.8'\n\nservices:\n  api-gateway:\n    build: ./api-gateway\n    ports:\n      - \"8080:8080\"\n    networks:\n      - frontend\n      - backend\n    depends_on:\n      - user-service\n      - product-service\n\n  user-service:\n    build: ./user-service\n    networks:\n      - backend\n    environment:\n      - DB_HOST=user-db\n    depends_on:\n      - user-db\n\n  product-service:\n    build: ./product-service\n    networks:\n      - backend\n    environment:\n      - DB_HOST=product-db\n      - CACHE_HOST=redis\n    depends_on:\n      - product-db\n      - redis\n\n  user-db:\n    image: postgres:15\n    environment:\n      POSTGRES_USER: user\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: userdb\n    volumes:\n      - user-data:/var/lib/postgresql/data\n    networks:\n      - backend\n\n  product-db:\n    image: postgres:15\n    environment:\n      POSTGRES_USER: product\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: productdb\n    volumes:\n      - product-data:/var/lib/postgresql/data\n    networks:\n      - backend\n\n  redis:\n    image: redis:7-alpine\n    networks:\n      - backend\n\nnetworks:\n  frontend:\n    driver: bridge\n  backend:\n    driver: bridge\n    internal: true\n\nvolumes:\n  user-data:\n  product-data:\n\n\n5.7.4 WordPress 示例\nversion: '3.8'\n\nservices:\n  wordpress:\n    image: wordpress:latest\n    ports:\n      - \"8080:80\"\n    environment:\n      WORDPRESS_DB_HOST: db\n      WORDPRESS_DB_USER: wordpress\n      WORDPRESS_DB_PASSWORD: wordpress\n      WORDPRESS_DB_NAME: wordpress\n    volumes:\n      - wordpress-data:/var/www/html\n    depends_on:\n      - db\n\n  db:\n    image: mysql:8.0\n    environment:\n      MYSQL_DATABASE: wordpress\n      MYSQL_USER: wordpress\n      MYSQL_PASSWORD: wordpress\n      MYSQL_ROOT_PASSWORD: somewordpress\n    volumes:\n      - db-data:/var/lib/mysql\n\nvolumes:\n  wordpress-data:\n  db-data:",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-最佳实践",
+    "href": "chapter5.html#docker-compose-最佳实践",
+    "title": "5  Docker Compose",
+    "section": "5.8 Docker Compose 最佳实践",
+    "text": "5.8 Docker Compose 最佳实践\n\n5.8.1 1. 使用版本控制\nversion: '3.8'\n\n\n5.8.2 2. 为服务使用有意义的名称\nservices:\n  web-application:  # 而不是 web 或 app\n    image: nginx\n\n\n5.8.3 3. 使用环境变量\nservices:\n  web:\n    image: nginx\n    environment:\n      - NODE_ENV=${NODE_ENV:-development}\n      - DB_HOST=${DB_HOST}\n\n\n5.8.4 4. 使用 .env 文件\n# .env\nNODE_ENV=production\nDB_HOST=db\nDB_PASSWORD=secret\n\n\n5.8.5 5. 使用健康检查\nservices:\n  db:\n    image: postgres:15\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n\n\n5.8.6 6. 使用重启策略\nservices:\n  web:\n    image: nginx\n    restart: unless-stopped\n\n\n5.8.7 7. 使用资源限制\nservices:\n  web:\n    image: nginx\n    deploy:\n      resources:\n        limits:\n          cpus: '0.50'\n          memory: 512M\n\n\n5.8.8 8. 使用命名卷\nservices:\n  db:\n    image: postgres:15\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:\n\n\n5.8.9 9. 使用自定义网络\nservices:\n  web:\n    networks:\n      - frontend\n      - backend\n\nnetworks:\n  frontend:\n    driver: bridge\n  backend:\n    driver: bridge\n    internal: true\n\n\n5.8.10 10. 使用多文件配置\n# docker-compose.yml\nversion: '3.8'\n\nservices:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n\n  db:\n    image: postgres:15\n\n# docker-compose.override.yml\nversion: '3.8'\n\nservices:\n  web:\n    volumes:\n      - ./src:/app/src\n    environment:\n      - NODE_ENV=development",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-高级特性",
+    "href": "chapter5.html#docker-compose-高级特性",
+    "title": "5  Docker Compose",
+    "section": "5.9 Docker Compose 高级特性",
+    "text": "5.9 Docker Compose 高级特性\n\n5.9.1 扩展配置（extends）\n# base.yml\nservices:\n  webapp:\n    image: nginx\n    environment:\n      - TZ=UTC\n\n# docker-compose.yml\nservices:\n  web:\n    extends:\n      file: base.yml\n      service: webapp\n    ports:\n      - \"8080:80\"\n\n\n5.9.2 多文件配置\n# 使用多个配置文件\ndocker compose -f docker-compose.yml -f docker-compose.prod.yml up\n\n# 使用目录中的所有配置文件\ndocker compose --project-directory ./config up\n\n\n5.9.3 配置覆盖\n# docker-compose.yml\nversion: '3.8'\n\nservices:\n  web:\n    image: nginx\n    ports:\n      - \"80:80\"\n\n# docker-compose.override.yml\nversion: '3.8'\n\nservices:\n  web:\n    ports:\n      - \"8080:80\"  # 覆盖原配置\n\n\n5.9.4 开发模式（develop）\nservices:\n  web:\n    build: .\n    develop:\n      watch:\n        - action: sync\n          path: .\n          target: /app\n          ignore:\n            - node_modules/\n\n\n5.9.5 使用 Compose Watch\n# 启动监视模式\ndocker compose watch\n\n# 在启动时启用监视\ndocker compose up --watch",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#docker-compose-故障排除",
+    "href": "chapter5.html#docker-compose-故障排除",
+    "title": "5  Docker Compose",
+    "section": "5.10 Docker Compose 故障排除",
+    "text": "5.10 Docker Compose 故障排除\n\n5.10.1 查看服务日志\n# 查看所有服务日志\ndocker compose logs\n\n# 查看特定服务日志\ndocker compose logs web\n\n# 实时查看日志\ndocker compose logs -f\n\n\n5.10.2 验证配置\n# 验证 Compose 文件\ndocker compose config\n\n# 检查语法错误\ndocker compose config -q\n\n\n5.10.3 重新构建服务\n# 重新构建服务\ndocker compose build\n\n# 强制重新构建\ndocker compose build --no-cache\n\n# 重新构建并启动\ndocker compose up --build\n\n\n5.10.4 清理资源\n# 停止并删除容器、网络\ndocker compose down\n\n# 停止并删除容器、网络、卷\ndocker compose down -v\n\n# 停止并删除容器、网络、卷、镜像\ndocker compose down --rmi all\n\n\n5.10.5 检查网络连接\n# 检查服务是否在同一网络\ndocker compose ps\ndocker network ls\ndocker network inspect &lt;network-name&gt;\n\n\n5.10.6 检查卷挂载\n# 检查卷是否正确挂载\ndocker compose exec web ls -la /app\ndocker volume ls\ndocker volume inspect &lt;volume-name&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#总结",
+    "href": "chapter5.html#总结",
+    "title": "5  Docker Compose",
+    "section": "5.11 总结",
+    "text": "5.11 总结\nDocker Compose 是管理多容器应用程序的强大工具。通过本章节的学习，您应该能够：\n\n理解 Docker Compose 的基本概念和作用\n编写 docker-compose.yml 配置文件\n使用 Docker Compose 命令管理服务\n配置网络和卷\n处理环境变量\n应用最佳实践\n解决常见问题\n\nDocker Compose 大大简化了多容器应用程序的管理，是开发和部署微服务架构应用的重要工具。继续探索和实践，您将能够更高效地使用 Docker Compose 管理复杂的应用程序。",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter5.html#下一步",
+    "href": "chapter5.html#下一步",
+    "title": "5  Docker Compose",
+    "section": "5.12 下一步",
+    "text": "5.12 下一步\n在掌握了 Docker Compose 后，您可以：\n\n深入学习 Docker Swarm 和 Kubernetes 等编排工具\n探索 Docker 安全的高级特性\n学习 CI/CD 流程中的 Docker Compose 使用\n研究微服务架构和容器化最佳实践\n参与开源项目，分享您的 Docker Compose 经验\n\n继续学习和实践，让 Docker Compose 为您的开发和部署工作带来更大的便利！",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Docker Compose</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html",
+    "href": "chapter6.html",
+    "title": "6  Docker 常用命令",
+    "section": "",
+    "text": "6.1 命令分类概览\nDocker 提供了丰富的命令行工具来管理镜像、容器、网络、卷等资源。本章节将详细介绍 Docker 的常用命令，帮助您快速掌握 Docker 的操作技巧。\nDocker 命令主要分为以下几类：",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#命令分类概览",
+    "href": "chapter6.html#命令分类概览",
+    "title": "6  Docker 常用命令",
+    "section": "",
+    "text": "类别\n命令前缀\n说明\n\n\n\n\n容器管理\ndocker container 或 docker\n管理容器的生命周期\n\n\n镜像管理\ndocker image 或 docker\n管理镜像的构建、拉取、推送等\n\n\n网络管理\ndocker network\n管理容器网络\n\n\n卷管理\ndocker volume\n管理数据卷\n\n\n系统管理\ndocker system\n管理 Docker 系统资源\n\n\n服务管理\ndocker service\n管理 Swarm 服务\n\n\n构建管理\ndocker buildx\n高级构建功能",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#帮助命令",
+    "href": "chapter6.html#帮助命令",
+    "title": "6  Docker 常用命令",
+    "section": "6.2 帮助命令",
+    "text": "6.2 帮助命令\n\n6.2.1 获取帮助信息\n# 查看 Docker 版本信息\ndocker version\n\n# 查看 Docker 系统信息\ndocker info\n\n# 查看命令帮助\ndocker --help\n\n# 查看特定命令帮助\ndocker run --help\ndocker build --help\ndocker ps --help",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#镜像相关命令",
+    "href": "chapter6.html#镜像相关命令",
+    "title": "6  Docker 常用命令",
+    "section": "6.3 镜像相关命令",
+    "text": "6.3 镜像相关命令\n\n6.3.1 搜索镜像\n# 搜索镜像\ndocker search nginx\n\n# 搜索官方镜像\ndocker search --filter is-official=true nginx\n\n# 搜索自动构建的镜像\ndocker search --filter is-automated=true nginx\n\n# 限制搜索结果数量\ndocker search --limit 5 nginx\n\n\n6.3.2 拉取镜像\n# 拉取最新版本的镜像\ndocker pull nginx\n\n# 拉取指定版本的镜像\ndocker pull nginx:1.24\n\n# 拉取所有标签的镜像\ndocker pull --all-tags nginx\n\n# 从私有仓库拉取镜像\ndocker pull registry.example.com/my-image:tag\n\n\n6.3.3 查看镜像\n# 列出本地所有镜像\ndocker images\n\n# 列出本地所有镜像（包括中间层）\ndocker images -a\n\n# 只显示镜像 ID\ndocker images -q\n\n# 显示镜像摘要\ndocker images --digests\n\n# 格式化输出\ndocker images --format \"table {{.Repository}}\\t{{.Tag}}\\t{{.Size}}\"\n\n# 过滤镜像\ndocker images --filter \"reference=nginx*\"\n\n\n6.3.4 删除镜像\n# 删除指定镜像\ndocker rmi nginx:latest\n\n# 强制删除镜像\ndocker rmi -f nginx:latest\n\n# 删除多个镜像\ndocker rmi nginx redis\n\n# 删除所有未使用的镜像\ndocker image prune\n\n# 删除所有未使用的镜像（包括未标记的）\ndocker image prune -a\n\n# 删除所有悬空镜像\ndocker image prune --filter label=com.example.version\n\n\n6.3.5 构建镜像\n# 构建镜像\ndocker build -t myapp:1.0 .\n\n# 指定 Dockerfile 路径\ndocker build -f Dockerfile.prod -t myapp:1.0 .\n\n# 指定构建上下文\ndocker build -t myapp:1.0 /path/to/context\n\n# 传递构建参数\ndocker build --build-arg VERSION=1.0 -t myapp:1.0 .\n\n# 不使用缓存构建\ndocker build --no-cache -t myapp:1.0 .\n\n# 构建并推送到仓库\ndocker buildx build --push -t myapp:1.0 .\n\n\n6.3.6 导出和导入镜像\n# 导出镜像到 tar 文件\ndocker save -o nginx.tar nginx:latest\n\n# 导出多个镜像\ndocker save -o images.tar nginx:latest redis:alpine\n\n# 从 tar 文件导入镜像\ndocker load -i nginx.tar\n\n# 从标准输入导入\ndocker load &lt; nginx.tar\n\n\n6.3.7 标记镜像\n# 为镜像添加新标签\ndocker tag nginx:latest my-nginx:1.0\n\n# 为镜像添加多个标签\ndocker tag nginx:latest my-nginx:latest\ndocker tag nginx:latest my-nginx:stable\n\n\n6.3.8 查看镜像历史\n# 查看镜像构建历史\ndocker history nginx:latest\n\n# 不显示截断的输出\ndocker history --no-trunc nginx:latest\n\n# 显示镜像大小\ndocker history --human=true nginx:latest\n\n\n6.3.9 查看镜像详细信息\n# 查看镜像详细信息\ndocker inspect nginx:latest\n\n# 查看镜像的特定字段\ndocker inspect --format='{{.Config.Env}}' nginx:latest",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#容器相关命令",
+    "href": "chapter6.html#容器相关命令",
+    "title": "6  Docker 常用命令",
+    "section": "6.4 容器相关命令",
+    "text": "6.4 容器相关命令\n\n6.4.1 运行容器\n# 运行容器\ndocker run nginx\n\n# 后台运行容器\ndocker run -d nginx\n\n# 指定容器名称\ndocker run --name my-nginx nginx\n\n# 端口映射\ndocker run -p 8080:80 nginx\n\n# 挂载卷\ndocker run -v /host/path:/container/path nginx\n\n# 挂载命名卷\ndocker run -v my-volume:/data nginx\n\n# 只读挂载\ndocker run -v /host/path:/container/path:ro nginx\n\n# 设置环境变量\ndocker run -e APP_ENV=production nginx\n\n# 从文件读取环境变量\ndocker run --env-file .env nginx\n\n# 工作目录\ndocker run -w /app nginx\n\n# 用户\ndocker run -u 1000:1000 nginx\n\n# 交互式运行\ndocker run -it ubuntu bash\n\n# 自动删除容器（退出后）\ndocker run --rm nginx\n\n# 重启策略\ndocker run --restart=always nginx\ndocker run --restart=on-failure:5 nginx\n\n# CPU 限制\ndocker run --cpus=\"1.5\" nginx\n\n# 内存限制\ndocker run --memory=\"512m\" nginx\n\n# 连接到网络\ndocker run --network my-network nginx\n\n# 添加主机映射\ndocker run --add-host myhost:192.168.1.1 nginx\n\n# 设置容器主机名\ndocker run --hostname my-container nginx\n\n# 设置 DNS 服务器\ndocker run --dns 8.8.8.8 nginx\n\n# 完整示例\ndocker run -d \\\n  --name my-nginx \\\n  -p 8080:80 \\\n  -v ./data:/usr/share/nginx/html \\\n  -e NGINX_PORT=80 \\\n  --restart=unless-stopped \\\n  nginx:latest\n\n\n6.4.2 查看容器\n# 列出正在运行的容器\ndocker ps\n\n# 列出所有容器（包括停止的）\ndocker ps -a\n\n# 只显示容器 ID\ndocker ps -q\n\n# 显示容器大小\ndocker ps -s\n\n# 显示最新创建的容器\ndocker ps -l\n\n# 格式化输出\ndocker ps --format \"table {{.ID}}\\t{{.Image}}\\t{{.Status}}\"\n\n# 过滤容器\ndocker ps --filter \"name=nginx*\"\ndocker ps --filter \"status=running\"\ndocker ps --filter \"expose=80\"\n\n\n6.4.3 启动和停止容器\n# 启动容器\ndocker start my-nginx\n\n# 停止容器\ndocker stop my-nginx\n\n# 重启容器\ndocker restart my-nginx\n\n# 强制停止容器\ndocker kill my-nginx\n\n# 暂停容器\ndocker pause my-nginx\n\n# 恢复容器\ndocker unpause my-nginx\n\n# 等待容器停止\ndocker wait my-nginx\n\n\n6.4.4 删除容器\n# 删除容器\ndocker rm my-nginx\n\n# 强制删除运行中的容器\ndocker rm -f my-nginx\n\n# 删除多个容器\ndocker rm container1 container2\n\n# 删除所有停止的容器\ndocker container prune\n\n# 删除所有容器（包括运行的）\ndocker rm -f $(docker ps -aq)\n\n\n6.4.5 在容器中执行命令\n# 在运行中的容器中执行命令\ndocker exec my-nginx ls -la\n\n# 交互式执行命令\ndocker exec -it my-nginx bash\n\n# 在不启动 TTY 的情况下执行命令\ndocker exec -T my-nginx python script.py\n\n# 以特定用户执行命令\ndocker exec -u 1000:1000 my-nginx whoami\n\n# 指定工作目录\ndocker exec -w /app my-nginx ls\n\n# 设置环境变量\ndocker exec -e DEBUG=true my-nginx env\n\n\n6.4.6 查看容器日志\n# 查看容器日志\ndocker logs my-nginx\n\n# 实时查看日志\ndocker logs -f my-nginx\n\n# 查看最后 100 行日志\ndocker logs --tail=100 my-nginx\n\n# 查看最近 10 分钟的日志\ndocker logs --since=10m my-nginx\n\n# 查看带时间戳的日志\ndocker logs -t my-nginx\n\n# 查看多个容器的日志\ndocker logs my-nginx redis\n\n# 跟踪日志并显示新行\ndocker logs -f --tail=0 my-nginx\n\n\n6.4.7 查看容器详细信息\n# 查看容器详细信息\ndocker inspect my-nginx\n\n# 查看容器的 IP 地址\ndocker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' my-nginx\n\n# 查看容器的端口映射\ndocker inspect --format='{{range $p, $conf := .NetworkSettings.Ports}}{{$p}} -&gt; {{(index $conf 0).HostPort}}{{\"\\n\"}}{{end}}' my-nginx\n\n# 查看容器的挂载点\ndocker inspect --format='{{json .Mounts}}' my-nginx | jq\n\n\n6.4.8 查看容器资源使用情况\n# 查看容器资源使用情况\ndocker stats\n\n# 查看特定容器的资源使用情况\ndocker stats my-nginx\n\n# 不显示流式输出\ndocker stats --no-stream\n\n# 显示所有容器（包括停止的）\ndocker stats -a\n\n# 格式化输出\ndocker stats --format \"table {{.Container}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\"\n\n\n6.4.9 查看容器进程\n# 查看容器中的进程\ndocker top my-nginx\n\n# 查看容器中的进程详情\ndocker top my-nginx aux\n\n\n6.4.10 查看容器端口\n# 查看容器端口映射\ndocker port my-nginx\n\n# 查看容器的特定端口\ndocker port my-nginx 80\n\n\n6.4.11 查看容器文件变更\n# 查看容器文件系统的变更\ndocker diff my-nginx\n\n# 输出说明：\n# A - 添加的文件\n# D - 删除的文件\n# C - 修改的文件\n\n\n6.4.12 容器文件操作\n# 从容器复制文件到主机\ndocker cp my-nginx:/etc/nginx/nginx.conf ./nginx.conf\n\n# 从主机复制文件到容器\ndocker cp ./nginx.conf my-nginx:/etc/nginx/nginx.conf\n\n# 从容器复制目录到主机\ndocker cp my-nginx:/var/www/html ./html/\n\n# 从主机复制目录到容器\ndocker cp ./html/ my-nginx:/var/www/html/\n\n\n6.4.13 导出和导入容器\n# 导出容器为 tar 文件\ndocker export my-nginx &gt; nginx-container.tar\n\n# 从 tar 文件导入为新镜像\ndocker import nginx-container.tar my-nginx:imported\n\n\n6.4.14 提交容器为新镜像\n# 提交容器为新镜像\ndocker commit my-nginx my-nginx:v2\n\n# 提交时添加消息\ndocker commit -m \"Updated nginx config\" my-nginx my-nginx:v2\n\n# 提交时更改作者\ndocker commit --author \"John Doe &lt;john@example.com&gt;\" my-nginx my-nginx:v2\n\n# 提交时暂停容器\ndocker commit -pause=true my-nginx my-nginx:v2\n\n\n6.4.15 重命名容器\n# 重命名容器\ndocker rename old-name new-name\n\n\n6.4.16 更新容器配置\n# 更新容器重启策略\ndocker update --restart=always my-nginx\n\n# 更新容器 CPU 限制\ndocker update --cpus=2 my-nginx\n\n# 更新容器内存限制\ndocker update --memory=1g my-nginx\n\n# 更新多个容器\ndocker update --restart=always my-nginx redis\n\n\n6.4.17 连接到容器\n# 连接到容器的标准输入、输出和错误\ndocker attach my-nginx\n\n# 使用自定义分离键序列\ndocker attach --detach-keys=\"ctrl-e,e\" my-nginx",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#网络相关命令",
+    "href": "chapter6.html#网络相关命令",
+    "title": "6  Docker 常用命令",
+    "section": "6.5 网络相关命令",
+    "text": "6.5 网络相关命令\n\n6.5.1 创建网络\n# 创建桥接网络\ndocker network create my-network\n\n# 创建自定义驱动网络\ndocker network create --driver bridge my-network\n\n# 创建覆盖网络（用于 Swarm）\ndocker network create --driver overlay my-overlay-network\n\n# 指定子网\ndocker network create --subnet=172.20.0.0/16 my-network\n\n# 指定 IP 范围\ndocker network create --subnet=172.20.0.0/16 --ip-range=172.20.5.0/24 my-network\n\n# 指定网关\ndocker network create --gateway=172.20.0.1 my-network\n\n# 启用 IPv6\ndocker network create --ipv6 my-network\n\n# 内部网络（无法访问外部）\ndocker network create --internal my-network\n\n\n6.5.2 查看网络\n# 列出所有网络\ndocker network ls\n\n# 查看网络详细信息\ndocker network inspect my-network\n\n# 查看网络的容器\ndocker network inspect --format='{{range .Containers}}{{.Name}} {{end}}' my-network\n\n\n6.5.3 连接容器到网络\n# 连接容器到网络\ndocker network connect my-network my-nginx\n\n# 连接容器时指定别名\ndocker network connect --alias web my-network my-nginx\n\n# 连接容器时指定 IP\ndocker network connect --ip 172.20.0.10 my-network my-nginx\n\n# 连接容器时指定驱动选项\ndocker network connect --driver-opt \"com.docker.network.bridge.name=my-bridge\" my-network my-nginx\n\n\n6.5.4 断开容器与网络的连接\n# 断开容器与网络的连接\ndocker network disconnect my-network my-nginx\n\n# 强制断开连接\ndocker network disconnect -f my-network my-nginx\n\n\n6.5.5 删除网络\n# 删除网络\ndocker network rm my-network\n\n# 删除多个网络\ndocker network rm network1 network2\n\n# 删除所有未使用的网络\ndocker network prune\n\n# 强制删除网络\ndocker network rm -f my-network\n\n\n6.5.6 清理网络\n# 清理所有未使用的网络\ndocker network prune\n\n# 清理时过滤\ndocker network prune --filter \"until=24h\"",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#卷相关命令",
+    "href": "chapter6.html#卷相关命令",
+    "title": "6  Docker 常用命令",
+    "section": "6.6 卷相关命令",
+    "text": "6.6 卷相关命令\n\n6.6.1 创建卷\n# 创建卷\ndocker volume create my-volume\n\n# 创建卷时指定驱动\ndocker volume create --driver local my-volume\n\n# 创建卷时指定驱动选项\ndocker volume create --driver local \\\n  --opt type=none \\\n  --opt device=/data \\\n  --opt o=bind \\\n  my-volume\n\n# 创建卷时添加标签\ndocker volume create --label com.example.description=\"Database volume\" my-volume\n\n\n6.6.2 查看卷\n# 列出所有卷\ndocker volume ls\n\n# 查看卷详细信息\ndocker volume inspect my-volume\n\n# 只显示卷名称\ndocker volume ls -q\n\n# 过滤卷\ndocker volume ls --filter \"name=my-*\"\n\n\n6.6.3 删除卷\n# 删除卷\ndocker volume rm my-volume\n\n# 删除多个卷\ndocker volume rm volume1 volume2\n\n# 删除所有未使用的卷\ndocker volume prune\n\n# 强制删除卷\ndocker volume rm -f my-volume\n\n\n6.6.4 清理卷\n# 清理所有未使用的卷\ndocker volume prune\n\n# 清理时过滤\ndocker volume prune --filter \"label=com.example.keep\"",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#系统相关命令",
+    "href": "chapter6.html#系统相关命令",
+    "title": "6  Docker 常用命令",
+    "section": "6.7 系统相关命令",
+    "text": "6.7 系统相关命令\n\n6.7.1 查看系统信息\n# 查看 Docker 系统信息\ndocker info\n\n# 查看磁盘使用情况\ndocker system df\n\n# 查看详细信息\ndocker system df -v\n\n\n6.7.2 清理系统资源\n# 清理未使用的资源\ndocker system prune\n\n# 清理所有未使用的资源（包括卷）\ndocker system prune -a --volumes\n\n# 清理时过滤\ndocker system prune --filter \"until=24h\"\n\n# 清理构建缓存\ndocker builder prune\n\n# 清理构建缓存（包括所有缓存）\ndocker builder prune -a\n\n\n6.7.3 查看事件\n# 查看 Docker 事件\ndocker events\n\n# 实时查看事件\ndocker events -f\n\n# 查看最近的事件\ndocker events --since=10m\n\n# 查看特定时间之前的事件\ndocker events --until=1h\n\n# 过滤事件\ndocker events --filter \"container=my-nginx\"\ndocker events --filter \"image=nginx\"",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#其他常用命令",
+    "href": "chapter6.html#其他常用命令",
+    "title": "6  Docker 常用命令",
+    "section": "6.8 其他常用命令",
+    "text": "6.8 其他常用命令\n\n6.8.1 登录和登出仓库\n# 登录到 Docker Hub\ndocker login\n\n# 登录到指定仓库\ndocker login registry.example.com\n\n# 登录时指定用户名\ndocker login -u username\n\n# 登出\ndocker logout\n\n# 登出指定仓库\ndocker logout registry.example.com\n\n\n6.8.2 信任相关命令\n# 为镜像添加签名\ndocker trust sign myapp:1.0\n\n# 查看签名者\ndocker trust inspect --pretty myapp:1.0\n\n# 查看信任数据\ndocker trust view myapp:1.0\n\n# 移除签名\ndocker trust revoke myapp:1.0\n\n\n6.8.3 插件管理\n# 列出插件\ndocker plugin ls\n\n# 安装插件\ndocker plugin install vieux/sshfs\n\n# 启用插件\ndocker plugin enable vieux/sshfs\n\n# 禁用插件\ndocker plugin disable vieux/sshfs\n\n# 升级插件\ndocker plugin upgrade vieux/sshfs\n\n# 删除插件\ndocker plugin rm vieux/sshfs\n\n# 查看插件详细信息\ndocker plugin inspect vieux/sshfs\n\n\n6.8.4 上下文管理\n# 列出上下文\ndocker context ls\n\n# 创建上下文\ndocker context create my-context\n\n# 创建上下文（远程 Docker）\ndocker context create --docker \"host=tcp://myserver:2376,ca=/path/to/ca.pem,cert=/path/to/cert.pem,key=/path/to/key.pem\" my-context\n\n# 使用上下文\ndocker context use my-context\n\n# 查看当前上下文\ndocker context show\n\n# 查看上下文详细信息\ndocker context inspect my-context\n\n# 删除上下文\ndocker context rm my-context\n\n# 更新上下文\ndocker context update --docker \"host=tcp://newserver:2376\" my-context\n\n\n6.8.5 服务管理（Swarm）\n# 列出服务\ndocker service ls\n\n# 创建服务\ndocker service create --name my-web --replicas 3 -p 80:80 nginx\n\n# 查看服务详细信息\ndocker service inspect my-web\n\n# 查看服务日志\ndocker service logs my-web\n\n# 查看服务任务\ndocker service ps my-web\n\n# 更新服务\ndocker service update --replicas 5 my-web\n\n# 缩放服务\ndocker service scale my-web=5\n\n# 删除服务\ndocker service rm my-web\n\n\n6.8.6 栈管理（Swarm）\n# 部署栈\ndocker stack deploy -c docker-compose.yml my-stack\n\n# 列出栈\ndocker stack ls\n\n# 查看栈中的服务\ndocker stack services my-stack\n\n# 查看栈中的任务\ndocker stack ps my-stack\n\n# 删除栈\ndocker stack rm my-stack",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#命令使用技巧",
+    "href": "chapter6.html#命令使用技巧",
+    "title": "6  Docker 常用命令",
+    "section": "6.9 命令使用技巧",
+    "text": "6.9 命令使用技巧\n\n6.9.1 命令别名\n# 在 bash 中创建别名\nalias dps='docker ps'\nalias dpsa='docker ps -a'\nalias di='docker images'\nalias dex='docker exec -it'\n\n# 添加到 ~/.bashrc 或 ~/.zshrc\necho \"alias dps='docker ps'\" &gt;&gt; ~/.bashrc\n\n\n6.9.2 批量操作\n# 停止所有运行中的容器\ndocker stop $(docker ps -q)\n\n# 删除所有停止的容器\ndocker rm $(docker ps -a -q -f status=exited)\n\n# 删除所有未使用的镜像\ndocker rmi $(docker images -f \"dangling=true\" -q)\n\n# 删除所有未使用的卷\ndocker volume rm $(docker volume ls -q -f dangling=true)\n\n# 删除所有未使用的网络\ndocker network rm $(docker network ls -q -f dangling=true)\n\n\n6.9.3 格式化输出\n# 显示容器 ID 和名称\ndocker ps --format \"{{.ID}}: {{.Names}}\"\n\n# 显示镜像大小\ndocker images --format \"table {{.Repository}}\\t{{.Tag}}\\t{{.Size}}\"\n\n# 显示容器 IP 地址\ndocker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' my-container\n\n# 使用 JSON 输出\ndocker inspect --format '{{json .Config}}' my-container | jq\n\n\n6.9.4 条件过滤\n# 查找名称包含 nginx 的容器\ndocker ps --filter \"name=nginx\"\n\n# 查找状态为 exited 的容器\ndocker ps -a --filter \"status=exited\"\n\n# 查找暴露 80 端口的容器\ndocker ps --filter \"expose=80\"\n\n# 查找运行超过 1 小时的容器\ndocker ps --filter \"label=com.example.duration=1h\"\n\n# 查找悬空镜像\ndocker images --filter \"dangling=true\"\n\n\n6.9.5 资源监控\n# 实时监控容器资源使用\ndocker stats --no-stream\n\n# 监控特定容器\ndocker stats my-container\n\n# 导出资源使用数据到文件\ndocker stats --no-stream --format \"table {{.Container}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\" &gt; stats.txt",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#常用命令组合示例",
+    "href": "chapter6.html#常用命令组合示例",
+    "title": "6  Docker 常用命令",
+    "section": "6.10 常用命令组合示例",
+    "text": "6.10 常用命令组合示例\n\n6.10.1 快速清理所有资源\n# 停止所有容器\ndocker stop $(docker ps -aq)\n\n# 删除所有容器\ndocker rm $(docker ps -aq)\n\n# 删除所有镜像\ndocker rmi $(docker images -q)\n\n# 删除所有卷\ndocker volume rm $(docker volume ls -q)\n\n# 删除所有网络\ndocker network rm $(docker network ls -q)\n\n\n6.10.2 容器批量操作\n# 批量启动容器\nfor container in $(docker ps -a -q); do\n  docker start $container\ndone\n\n# 批量重启容器\ndocker restart $(docker ps -q)\n\n# 批量删除停止的容器\ndocker rm $(docker ps -a -f status=exited -q)\n\n\n6.10.3 镜像批量操作\n# 批量删除悬空镜像\ndocker rmi $(docker images -f \"dangling=true\" -q)\n\n# 批量删除特定标签的镜像\ndocker rmi $(docker images --format \"{{.Repository}}:{{.Tag}}\" | grep \"myapp\")\n\n# 批量标记镜像\nfor tag in 1.0 1.1 1.2; do\n  docker tag myapp:latest myapp:$tag\ndone\n\n\n6.10.4 备份和恢复\n# 备份所有镜像\ndocker save $(docker images -q) -o all-images.tar\n\n# 恢复所有镜像\ndocker load -i all-images.tar\n\n# 备份所有卷\nfor volume in $(docker volume ls -q); do\n  docker run --rm -v $volume:/data -v $(pwd):/backup alpine tar czf /backup/$volume.tar.gz /data\ndone\n\n# 恢复卷\ndocker run --rm -v my-volume:/data -v $(pwd):/backup alpine tar xzf /backup/my-volume.tar.gz -C /",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#命令故障排除",
+    "href": "chapter6.html#命令故障排除",
+    "title": "6  Docker 常用命令",
+    "section": "6.11 命令故障排除",
+    "text": "6.11 命令故障排除\n\n6.11.1 权限问题\n# 将用户添加到 docker 组\nsudo usermod -aG docker $USER\n\n# 重新登录以使更改生效\nnewgrp docker\n\n# 验证\ngroups $USER\n\n\n6.11.2 网络连接问题\n# 检查 Docker 网络状态\ndocker network ls\ndocker network inspect bridge\n\n# 重启 Docker 网络\ndocker network disconnect bridge my-container\ndocker network connect bridge my-container\n\n# 重建网络\ndocker network prune\n\n\n6.11.3 存储空间问题\n# 检查磁盘使用情况\ndocker system df\n\n# 清理未使用的资源\ndocker system prune -a --volumes\n\n# 查看大文件\ndu -sh /var/lib/docker/*\n\n\n6.11.4 容器无法启动\n# 查看容器日志\ndocker logs my-container\n\n# 查看容器状态\ndocker inspect my-container\n\n# 以调试模式启动容器\ndocker run --rm -it --entrypoint /bin/bash my-image\n\n# 检查容器进程\ndocker top my-container",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#命令速查表",
+    "href": "chapter6.html#命令速查表",
+    "title": "6  Docker 常用命令",
+    "section": "6.12 命令速查表",
+    "text": "6.12 命令速查表\n\n6.12.1 镜像命令\n\n\n\n命令\n说明\n\n\n\n\ndocker search &lt;name&gt;\n搜索镜像\n\n\ndocker pull &lt;image&gt;\n拉取镜像\n\n\ndocker images\n列出镜像\n\n\ndocker rmi &lt;image&gt;\n删除镜像\n\n\ndocker build -t &lt;name&gt; .\n构建镜像\n\n\ndocker tag &lt;source&gt; &lt;target&gt;\n标记镜像\n\n\ndocker history &lt;image&gt;\n查看镜像历史\n\n\ndocker inspect &lt;image&gt;\n查看镜像详情\n\n\n\n\n\n6.12.2 容器命令\n\n\n\n命令\n说明\n\n\n\n\ndocker run &lt;image&gt;\n运行容器\n\n\ndocker ps\n列出运行的容器\n\n\ndocker ps -a\n列出所有容器\n\n\ndocker stop &lt;container&gt;\n停止容器\n\n\ndocker start &lt;container&gt;\n启动容器\n\n\ndocker restart &lt;container&gt;\n重启容器\n\n\ndocker rm &lt;container&gt;\n删除容器\n\n\ndocker exec -it &lt;container&gt; sh\n进入容器\n\n\ndocker logs &lt;container&gt;\n查看日志\n\n\ndocker stats\n查看资源使用\n\n\ndocker inspect &lt;container&gt;\n查看容器详情\n\n\n\n\n\n6.12.3 网络命令\n\n\n\n命令\n说明\n\n\n\n\ndocker network create &lt;name&gt;\n创建网络\n\n\ndocker network ls\n列出网络\n\n\ndocker network connect &lt;network&gt; &lt;container&gt;\n连接网络\n\n\ndocker network disconnect &lt;network&gt; &lt;container&gt;\n断开网络\n\n\ndocker network rm &lt;network&gt;\n删除网络\n\n\ndocker network inspect &lt;network&gt;\n查看网络详情\n\n\n\n\n\n6.12.4 卷命令\n\n\n\n命令\n说明\n\n\n\n\ndocker volume create &lt;name&gt;\n创建卷\n\n\ndocker volume ls\n列出卷\n\n\ndocker volume rm &lt;volume&gt;\n删除卷\n\n\ndocker volume inspect &lt;volume&gt;\n查看卷详情\n\n\n\n\n\n6.12.5 系统命令\n\n\n\n命令\n说明\n\n\n\n\ndocker info\n查看 Docker 信息\n\n\ndocker version\n查看 Docker 版本\n\n\ndocker system df\n查看磁盘使用\n\n\ndocker system prune\n清理未使用资源\n\n\ndocker events\n查看 Docker 事件",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#总结",
+    "href": "chapter6.html#总结",
+    "title": "6  Docker 常用命令",
+    "section": "6.13 总结",
+    "text": "6.13 总结\n本章节详细介绍了 Docker 的常用命令，包括：\n\n镜像管理：搜索、拉取、构建、删除、标记镜像\n容器管理：运行、启动、停止、删除、查看容器\n网络管理：创建、连接、断开、删除网络\n卷管理：创建、删除、查看卷\n系统管理：查看信息、清理资源、监控事件\n\n掌握这些命令将帮助您更高效地使用 Docker 管理容器化应用程序。建议您在实践中多使用这些命令，并创建适合自己的命令别名和脚本，以提高工作效率。",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  },
+  {
+    "objectID": "chapter6.html#下一步",
+    "href": "chapter6.html#下一步",
+    "title": "6  Docker 常用命令",
+    "section": "6.14 下一步",
+    "text": "6.14 下一步\n在掌握了 Docker 常用命令后，您可以：\n\n深入学习 Docker 的高级功能\n探索 Docker Swarm 和 Kubernetes\n学习容器编排和微服务架构\n研究容器安全和监控\n实践容器化应用的 CI/CD 流程\n\n继续探索和实践，让 Docker 成为您开发和部署工作的重要工具！",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker 常用命令</span>"
+    ]
+  }
+]

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Lin Mi">
+<meta name="dcterms.date" content="2026-02-17">
+
+<title>深入浅出 Docker</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter2.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7202036dd3638cbfcbeb4151d116aa42.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Docker 介绍</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">深入浅出 Docker</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/liamamilin/Agent" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Docker 介绍</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Docker 安装</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Docker 使用</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Docker Dockerfile</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Docker Compose</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Docker 常用命令</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#docker-介绍" id="toc-docker-介绍" class="nav-link active" data-scroll-target="#docker-介绍"><span class="header-section-number">1</span> Docker 介绍</a>
+  <ul class="collapse">
+  <li><a href="#什么是-docker" id="toc-什么是-docker" class="nav-link" data-scroll-target="#什么是-docker"><span class="header-section-number">1.1</span> 什么是 Docker</a></li>
+  <li><a href="#为什么使用-docker" id="toc-为什么使用-docker" class="nav-link" data-scroll-target="#为什么使用-docker"><span class="header-section-number">1.2</span> 为什么使用 Docker</a>
+  <ul class="collapse">
+  <li><a href="#快速一致的应用交付" id="toc-快速一致的应用交付" class="nav-link" data-scroll-target="#快速一致的应用交付"><span class="header-section-number">1.2.1</span> 快速、一致的应用交付</a></li>
+  <li><a href="#响应式部署和扩展" id="toc-响应式部署和扩展" class="nav-link" data-scroll-target="#响应式部署和扩展"><span class="header-section-number">1.2.2</span> 响应式部署和扩展</a></li>
+  <li><a href="#在同一硬件上运行更多工作负载" id="toc-在同一硬件上运行更多工作负载" class="nav-link" data-scroll-target="#在同一硬件上运行更多工作负载"><span class="header-section-number">1.2.3</span> 在同一硬件上运行更多工作负载</a></li>
+  <li><a href="#解决环境一致性问题" id="toc-解决环境一致性问题" class="nav-link" data-scroll-target="#解决环境一致性问题"><span class="header-section-number">1.2.4</span> 解决环境一致性问题</a></li>
+  <li><a href="#简化依赖管理" id="toc-简化依赖管理" class="nav-link" data-scroll-target="#简化依赖管理"><span class="header-section-number">1.2.5</span> 简化依赖管理</a></li>
+  </ul></li>
+  <li><a href="#docker-核心概念" id="toc-docker-核心概念" class="nav-link" data-scroll-target="#docker-核心概念"><span class="header-section-number">1.3</span> Docker 核心概念</a>
+  <ul class="collapse">
+  <li><a href="#镜像image" id="toc-镜像image" class="nav-link" data-scroll-target="#镜像image"><span class="header-section-number">1.3.1</span> 镜像（Image）</a></li>
+  <li><a href="#容器container" id="toc-容器container" class="nav-link" data-scroll-target="#容器container"><span class="header-section-number">1.3.2</span> 容器（Container）</a></li>
+  <li><a href="#注册表registry" id="toc-注册表registry" class="nav-link" data-scroll-target="#注册表registry"><span class="header-section-number">1.3.3</span> 注册表（Registry）</a></li>
+  </ul></li>
+  <li><a href="#docker-架构" id="toc-docker-架构" class="nav-link" data-scroll-target="#docker-架构"><span class="header-section-number">1.4</span> Docker 架构</a>
+  <ul class="collapse">
+  <li><a href="#docker-守护进程docker-daemon" id="toc-docker-守护进程docker-daemon" class="nav-link" data-scroll-target="#docker-守护进程docker-daemon"><span class="header-section-number">1.4.1</span> Docker 守护进程（Docker Daemon）</a></li>
+  <li><a href="#docker-客户端docker-client" id="toc-docker-客户端docker-client" class="nav-link" data-scroll-target="#docker-客户端docker-client"><span class="header-section-number">1.4.2</span> Docker 客户端（Docker Client）</a></li>
+  <li><a href="#docker-desktop" id="toc-docker-desktop" class="nav-link" data-scroll-target="#docker-desktop"><span class="header-section-number">1.4.3</span> Docker Desktop</a></li>
+  </ul></li>
+  <li><a href="#docker-与虚拟机的区别" id="toc-docker-与虚拟机的区别" class="nav-link" data-scroll-target="#docker-与虚拟机的区别"><span class="header-section-number">1.5</span> Docker 与虚拟机的区别</a>
+  <ul class="collapse">
+  <li><a href="#虚拟机" id="toc-虚拟机" class="nav-link" data-scroll-target="#虚拟机"><span class="header-section-number">1.5.1</span> 虚拟机</a></li>
+  <li><a href="#docker-容器" id="toc-docker-容器" class="nav-link" data-scroll-target="#docker-容器"><span class="header-section-number">1.5.2</span> Docker 容器</a></li>
+  <li><a href="#主要区别" id="toc-主要区别" class="nav-link" data-scroll-target="#主要区别"><span class="header-section-number">1.5.3</span> 主要区别</a></li>
+  </ul></li>
+  <li><a href="#docker-的优势" id="toc-docker-的优势" class="nav-link" data-scroll-target="#docker-的优势"><span class="header-section-number">1.6</span> Docker 的优势</a></li>
+  <li><a href="#docker-的应用场景" id="toc-docker-的应用场景" class="nav-link" data-scroll-target="#docker-的应用场景"><span class="header-section-number">1.7</span> Docker 的应用场景</a>
+  <ul class="collapse">
+  <li><a href="#微服务架构" id="toc-微服务架构" class="nav-link" data-scroll-target="#微服务架构"><span class="header-section-number">1.7.1</span> 微服务架构</a></li>
+  <li><a href="#持续集成和持续部署cicd" id="toc-持续集成和持续部署cicd" class="nav-link" data-scroll-target="#持续集成和持续部署cicd"><span class="header-section-number">1.7.2</span> 持续集成和持续部署（CI/CD）</a></li>
+  <li><a href="#开发环境标准化" id="toc-开发环境标准化" class="nav-link" data-scroll-target="#开发环境标准化"><span class="header-section-number">1.7.3</span> 开发环境标准化</a></li>
+  <li><a href="#应用程序打包和分发" id="toc-应用程序打包和分发" class="nav-link" data-scroll-target="#应用程序打包和分发"><span class="header-section-number">1.7.4</span> 应用程序打包和分发</a></li>
+  <li><a href="#混合云和多云部署" id="toc-混合云和多云部署" class="nav-link" data-scroll-target="#混合云和多云部署"><span class="header-section-number">1.7.5</span> 混合云和多云部署</a></li>
+  </ul></li>
+  <li><a href="#docker-基本工作流程" id="toc-docker-基本工作流程" class="nav-link" data-scroll-target="#docker-基本工作流程"><span class="header-section-number">1.8</span> Docker 基本工作流程</a></li>
+  <li><a href="#示例运行第一个容器" id="toc-示例运行第一个容器" class="nav-link" data-scroll-target="#示例运行第一个容器"><span class="header-section-number">1.9</span> 示例：运行第一个容器</a></li>
+  <li><a href="#总结" id="toc-总结" class="nav-link" data-scroll-target="#总结"><span class="header-section-number">1.10</span> 总结</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/liamamilin/Agent/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/liamamilin/Agent/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">深入浅出 Docker</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Lin Mi </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">February 17, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="docker-介绍" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Docker 介绍</h1>
+<section id="什么是-docker" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="什么是-docker"><span class="header-section-number">1.1</span> 什么是 Docker</h2>
+<p>Docker 是一个开源的平台，用于开发、发布和运行应用程序。Docker 使您能够将应用程序与基础设施分离，从而快速交付软件。通过利用 Docker 的发布、测试和部署代码的方法，您可以显著减少从编写代码到在生产环境中运行代码之间的延迟。</p>
+<p>Docker 提供了在松散隔离的环境（称为容器）中打包和运行应用程序的能力。隔离性和安全性使您能够在给定主机上同时运行许多容器。容器是轻量级的，包含运行应用程序所需的一切，因此您无需依赖主机上安装的内容。</p>
+</section>
+<section id="为什么使用-docker" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="为什么使用-docker"><span class="header-section-number">1.2</span> 为什么使用 Docker</h2>
+<section id="快速一致的应用交付" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="快速一致的应用交付"><span class="header-section-number">1.2.1</span> 快速、一致的应用交付</h3>
+<p>Docker 通过允许开发人员使用本地容器在标准化环境中工作来简化开发生命周期，这些容器为您的应用程序和服务提供支持。容器非常适合持续集成和持续交付（CI/CD）工作流程。</p>
+<p>考虑以下场景：</p>
+<ul>
+<li>开发人员在本地编写代码，并使用 Docker 容器与同事共享他们的工作</li>
+<li>他们使用 Docker 将应用程序推送到测试环境，并运行自动化和手动测试</li>
+<li>当开发人员发现错误时，他们可以在开发环境中修复它们，并将它们重新部署到测试环境进行测试和验证</li>
+<li>测试完成后，将修复提供给客户就像将更新的镜像推送到生产环境一样简单</li>
+</ul>
+</section>
+<section id="响应式部署和扩展" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="响应式部署和扩展"><span class="header-section-number">1.2.2</span> 响应式部署和扩展</h3>
+<p>Docker 基于容器的平台允许具有高度可移植的工作负载。Docker 容器可以在开发人员的本地笔记本电脑、数据中心中的物理或虚拟机、云提供商或混合环境中运行。</p>
+<p>Docker 的可移植性和轻量级特性也使其易于动态管理工作负载，根据业务需求在近乎实时的时间内扩展或拆除应用程序和服务。</p>
+</section>
+<section id="在同一硬件上运行更多工作负载" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="在同一硬件上运行更多工作负载"><span class="header-section-number">1.2.3</span> 在同一硬件上运行更多工作负载</h3>
+<p>Docker 是轻量级且快速的。它提供了一个基于虚拟机管理程序的虚拟机的可行、具有成本效益的替代方案，因此您可以使用更多的服务器容量来实现您的业务目标。Docker 非常适合高密度环境以及需要用更少资源做更多事情的小型和中型部署。</p>
+</section>
+<section id="解决环境一致性问题" class="level3" data-number="1.2.4">
+<h3 data-number="1.2.4" class="anchored" data-anchor-id="解决环境一致性问题"><span class="header-section-number">1.2.4</span> 解决环境一致性问题</h3>
+<p>在传统的开发流程中，经常遇到”在我的机器上能运行”的问题。开发环境、测试环境和生产环境之间的差异导致了很多难以调试的问题。Docker 通过容器化技术，确保应用程序在各个环境中保持一致，大大减少了环境相关的问题。</p>
+</section>
+<section id="简化依赖管理" class="level3" data-number="1.2.5">
+<h3 data-number="1.2.5" class="anchored" data-anchor-id="简化依赖管理"><span class="header-section-number">1.2.5</span> 简化依赖管理</h3>
+<p>Docker 容器包含了应用程序运行所需的所有依赖项（库、运行时、配置文件等），不再需要在每个环境中手动安装和配置依赖。这极大地简化了部署过程，减少了配置错误的可能性。</p>
+</section>
+</section>
+<section id="docker-核心概念" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="docker-核心概念"><span class="header-section-number">1.3</span> Docker 核心概念</h2>
+<section id="镜像image" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="镜像image"><span class="header-section-number">1.3.1</span> 镜像（Image）</h3>
+<p>Docker 镜像是一个只读的模板，包含创建 Docker 容器的指令。通常，镜像基于另一个镜像，并进行了一些额外的定制。例如，您可以构建一个基于 Ubuntu 镜像的镜像，其中包含 Apache Web 服务器、您的应用程序以及使应用程序运行所需的配置详细信息。</p>
+<p>您可以创建自己的镜像，也可以只使用其他人创建并发布在注册表中的镜像。要构建自己的镜像，您需要创建一个 Dockerfile，使用简单的语法定义创建镜像和运行它所需的步骤。Dockerfile 中的每条指令都会在镜像中创建一个层。当您更改 Dockerfile 并重建镜像时，只重建那些已更改的层。这也是镜像与其他虚拟化技术相比如此轻量、小巧和快速的原因之一。</p>
+</section>
+<section id="容器container" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="容器container"><span class="header-section-number">1.3.2</span> 容器（Container）</h3>
+<p>容器是镜像的可运行实例。您可以使用 Docker API 或 CLI 创建、启动、停止、移动或删除容器。您可以将容器连接到一个或多个网络，为其附加存储，甚至根据其当前状态创建新镜像。</p>
+<p>默认情况下，容器与其他容器及其主机相对隔离。您可以控制容器的网络、存储或其他底层子系统与其他容器或主机之间的隔离程度。</p>
+<p>容器由其镜像以及您在创建或启动它时提供的任何配置选项定义。删除容器时，任何未存储在持久存储中的状态更改都会消失。</p>
+</section>
+<section id="注册表registry" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="注册表registry"><span class="header-section-number">1.3.3</span> 注册表（Registry）</h3>
+<p>Docker 注册表存储 Docker 镜像。Docker Hub 是任何人都可以使用的公共注册表，Docker 默认在 Docker Hub 上查找镜像。您甚至可以运行自己的私有注册表。</p>
+<p>当您使用 <code>docker pull</code> 或 <code>docker run</code> 命令时，Docker 会从您配置的注册表中提取所需的镜像。当您使用 <code>docker push</code> 命令时，Docker 会将您的镜像推送到您配置的注册表。</p>
+</section>
+</section>
+<section id="docker-架构" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="docker-架构"><span class="header-section-number">1.4</span> Docker 架构</h2>
+<p>Docker 使用客户端-服务器架构。Docker 客户端与 Docker 守护进程对话，后者负责构建、运行和分发您的 Docker 容器的繁重工作。Docker 客户端和守护进程可以在同一系统上运行，也可以将 Docker 客户端连接到远程 Docker 守护进程。Docker 客户端和守护进程使用 REST API，通过 UNIX 套接字或网络接口进行通信。另一个 Docker 客户端是 Docker Compose，它允许您使用一组容器来处理应用程序。</p>
+<section id="docker-守护进程docker-daemon" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="docker-守护进程docker-daemon"><span class="header-section-number">1.4.1</span> Docker 守护进程（Docker Daemon）</h3>
+<p>Docker 守护进程（<code>dockerd</code>）监听 Docker API 请求并管理 Docker 对象，如镜像、容器、网络和卷。守护进程还可以与其他守护进程通信以管理 Docker 服务。</p>
+</section>
+<section id="docker-客户端docker-client" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="docker-客户端docker-client"><span class="header-section-number">1.4.2</span> Docker 客户端（Docker Client）</h3>
+<p>Docker 客户端（<code>docker</code>）是许多 Docker 用户与 Docker 交互的主要方式。当您使用 <code>docker run</code> 等命令时，客户端会将这些命令发送给 <code>dockerd</code>，由后者执行这些命令。<code>docker</code> 命令使用 Docker API。Docker 客户端可以与多个守护进程通信。</p>
+</section>
+<section id="docker-desktop" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="docker-desktop"><span class="header-section-number">1.4.3</span> Docker Desktop</h3>
+<p>Docker Desktop 是一个易于安装的应用程序，适用于您的 Mac、Windows 或 Linux 环境，使您能够构建和共享容器化应用程序和微服务。Docker Desktop 包括 Docker 守护进程（<code>dockerd</code>）、Docker 客户端（<code>docker</code>）、Docker Compose、Docker Content Trust、Kubernetes 和 Credential Helper。</p>
+</section>
+</section>
+<section id="docker-与虚拟机的区别" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="docker-与虚拟机的区别"><span class="header-section-number">1.5</span> Docker 与虚拟机的区别</h2>
+<section id="虚拟机" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="虚拟机"><span class="header-section-number">1.5.1</span> 虚拟机</h3>
+<p>虚拟机（VM）是物理硬件的软件模拟。每个虚拟机都包含完整的操作系统（Guest OS）、应用程序和必要的二进制文件及库。虚拟机占用大量资源，启动时间较长，因为它们需要启动完整的操作系统。</p>
+</section>
+<section id="docker-容器" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="docker-容器"><span class="header-section-number">1.5.2</span> Docker 容器</h3>
+<p>Docker 容器与虚拟机不同，它们共享主机操作系统的内核，不需要完整的操作系统副本。容器只包含应用程序及其依赖项，这使得它们非常轻量级。容器可以在几秒钟内启动，因为它们不需要启动完整的操作系统。</p>
+</section>
+<section id="主要区别" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="主要区别"><span class="header-section-number">1.5.3</span> 主要区别</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>特性</th>
+<th>虚拟机</th>
+<th>Docker 容器</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>大小</td>
+<td>大（GB 级别）</td>
+<td>小（MB 级别）</td>
+</tr>
+<tr class="even">
+<td>启动时间</td>
+<td>分钟级</td>
+<td>秒级</td>
+</tr>
+<tr class="odd">
+<td>性能</td>
+<td>有性能损耗</td>
+<td>接近原生性能</td>
+</tr>
+<tr class="even">
+<td>隔离性</td>
+<td>硬件级隔离</td>
+<td>进程级隔离</td>
+</tr>
+<tr class="odd">
+<td>资源利用率</td>
+<td>较低</td>
+<td>较高</td>
+</tr>
+<tr class="even">
+<td>移植性</td>
+<td>受到限制</td>
+<td>高度可移植</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="docker-的优势" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="docker-的优势"><span class="header-section-number">1.6</span> Docker 的优势</h2>
+<ol type="1">
+<li><strong>一致性</strong>：确保应用程序在开发、测试和生产环境中以相同方式运行</li>
+<li><strong>可移植性</strong>：容器可以在任何支持 Docker 的平台上运行</li>
+<li><strong>效率</strong>：容器比虚拟机更轻量，可以在同一硬件上运行更多实例</li>
+<li><strong>快速部署</strong>：容器可以在几秒钟内启动和停止</li>
+<li><strong>版本控制</strong>：可以使用 Dockerfile 对容器配置进行版本控制</li>
+<li><strong>模块化</strong>：可以将应用程序分解为多个容器，每个容器执行特定功能</li>
+<li><strong>生态系统</strong>：拥有丰富的工具和庞大的社区支持</li>
+</ol>
+</section>
+<section id="docker-的应用场景" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="docker-的应用场景"><span class="header-section-number">1.7</span> Docker 的应用场景</h2>
+<section id="微服务架构" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="微服务架构"><span class="header-section-number">1.7.1</span> 微服务架构</h3>
+<p>Docker 非常适合微服务架构。每个微服务可以作为一个独立的容器运行，便于开发、部署和扩展。Docker 的轻量级特性使您能够在同一主机上运行多个微服务实例。</p>
+</section>
+<section id="持续集成和持续部署cicd" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="持续集成和持续部署cicd"><span class="header-section-number">1.7.2</span> 持续集成和持续部署（CI/CD）</h3>
+<p>Docker 简化了 CI/CD 流程。构建、测试和部署都可以在容器中完成，确保整个过程的一致性。Docker 镜像可以作为构建产物，直接部署到生产环境。</p>
+</section>
+<section id="开发环境标准化" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="开发环境标准化"><span class="header-section-number">1.7.3</span> 开发环境标准化</h3>
+<p>开发团队可以使用 Docker 创建一致的开发环境，消除”在我的机器上能运行”的问题。新团队成员可以通过运行容器快速设置他们的开发环境。</p>
+</section>
+<section id="应用程序打包和分发" class="level3" data-number="1.7.4">
+<h3 data-number="1.7.4" class="anchored" data-anchor-id="应用程序打包和分发"><span class="header-section-number">1.7.4</span> 应用程序打包和分发</h3>
+<p>Docker 提供了一种打包应用程序的标准方式。应用程序及其所有依赖项都可以打包在一个容器中，便于分发和部署。</p>
+</section>
+<section id="混合云和多云部署" class="level3" data-number="1.7.5">
+<h3 data-number="1.7.5" class="anchored" data-anchor-id="混合云和多云部署"><span class="header-section-number">1.7.5</span> 混合云和多云部署</h3>
+<p>Docker 容器的可移植性使您能够轻松地将应用程序部署到多个云提供商或混合云环境，避免供应商锁定。</p>
+</section>
+</section>
+<section id="docker-基本工作流程" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="docker-基本工作流程"><span class="header-section-number">1.8</span> Docker 基本工作流程</h2>
+<ol type="1">
+<li><strong>编写代码</strong>：开发人员编写应用程序代码</li>
+<li><strong>创建 Dockerfile</strong>：编写 Dockerfile，定义如何构建应用程序的 Docker 镜像</li>
+<li><strong>构建镜像</strong>：使用 <code>docker build</code> 命令根据 Dockerfile 构建镜像</li>
+<li><strong>测试容器</strong>：使用 <code>docker run</code> 命令运行容器，测试应用程序</li>
+<li><strong>发布镜像</strong>：使用 <code>docker push</code> 命令将镜像推送到注册表（如 Docker Hub）</li>
+<li><strong>部署应用</strong>：在生产环境中使用 <code>docker run</code> 或 <code>docker-compose</code> 部署容器</li>
+</ol>
+</section>
+<section id="示例运行第一个容器" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="示例运行第一个容器"><span class="header-section-number">1.9</span> 示例：运行第一个容器</h2>
+<p>以下命令运行一个 Ubuntu 容器，以交互方式连接到您的本地命令行会话，并运行 <code>/bin/bash</code>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-i</span> <span class="at">-t</span> ubuntu /bin/bash</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>当您运行此命令时，会发生以下情况（假设您使用默认注册表配置）：</p>
+<ul>
+<li>如果您本地没有 <code>ubuntu</code> 镜像，Docker 会从您配置的注册表中提取它，就像您手动运行了 <code>docker pull ubuntu</code> 一样</li>
+<li>Docker 创建一个新容器，就像您手动运行了 <code>docker container create</code> 命令一样</li>
+<li>Docker 为容器分配一个读写文件系统，作为其最终层。这允许运行的容器在其本地文件系统中创建或修改文件和目录</li>
+<li>Docker 创建一个网络接口将容器连接到默认网络，因为您没有指定任何网络选项。这包括为容器分配 IP 地址。默认情况下，容器可以使用主机机器的网络连接连接到外部网络</li>
+<li>Docker 启动容器并执行 <code>/bin/bash</code>。由于容器以交互方式运行并附加到您的终端（由于 <code>-i</code> 和 <code>-t</code> 标志），您可以使用键盘提供输入，同时 Docker 将输出记录到您的终端</li>
+<li>当您运行 <code>exit</code> 终止 <code>/bin/bash</code> 命令时，容器停止但不会被删除。您可以重新启动它或删除它</li>
+</ul>
+</section>
+<section id="总结" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="总结"><span class="header-section-number">1.10</span> 总结</h2>
+<p>Docker 通过容器化技术彻底改变了应用程序的开发、部署和运行方式。它提供了一种轻量级、可移植且高效的方式来打包和分发应用程序。无论您是开发人员、运维人员还是 DevOps 工程师，掌握 Docker 都将大大提高您的工作效率和应用程序的可靠性。</p>
+<p>在接下来的章节中，我们将深入学习 Docker 的各个方面，包括 Dockerfile 的编写、Docker Compose 的使用、网络和卷的管理，以及如何在生产环境中有效地使用 Docker。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter2.html" class="pagination-link" aria-label="Docker 安装">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Docker 安装</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/liamamilin/Agent/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/liamamilin/Agent/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
